@@ -54,7 +54,7 @@ export default function HeroSection() {
           </div>
           <div className="mt-5 flex items-end justify-between gap-3">
             <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-muted">ACTIVE CONTACTS</p><p className="mt-1 font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">20,000<span className="text-accent">+</span></p></div>
-            <span className="mb-1 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-accent">2 BRANDS</span>
+            <span className="mb-1 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-accent">MULTI-BRAND</span>
           </div>
           <div className="mt-5 flex-1 rounded-2xl border border-ink/10 bg-canvas/80 p-4 sm:p-5">
             <div className="flex items-center justify-between"><p className="text-xs font-semibold text-ink">PLAYER JOURNEY</p><span className="text-[9px] font-bold uppercase tracking-widest text-gold">AUTOMATED</span></div>

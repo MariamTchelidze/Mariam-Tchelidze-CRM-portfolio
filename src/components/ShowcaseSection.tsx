@@ -63,9 +63,17 @@ export default function ShowcaseSection() {
   const selectedProject = copy.projects.find((project) => project.id === selectedProjectId)
 
   const closeModal = useCallback(() => {
+    // Share one sound-enabled close path for the button, backdrop, and Escape key.
     playClickSound()
     setSelectedProjectId(null)
   }, [playClickSound])
+
+  // Save the opener so the modal returns keyboard focus to the correct project card.
+  const openProject = (projectId: ShowcaseProjectId, trigger: HTMLButtonElement) => {
+    playClickSound()
+    seeMoreRef.current = trigger
+    setSelectedProjectId(projectId)
+  }
 
   useEffect(() => {
     if (!selectedProjectId) {
@@ -81,6 +89,7 @@ export default function ShowcaseSection() {
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        // Escape uses the same dismissal handler and sound feedback as the close button.
         closeModal()
         return
       }
@@ -107,6 +116,7 @@ export default function ShowcaseSection() {
   }, [selectedProjectId, closeModal])
 
   const handleBackdropClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+    // Only dismiss when the click lands on the backdrop itself, not modal content.
     if (event.target === event.currentTarget) closeModal()
   }
 
@@ -117,7 +127,7 @@ export default function ShowcaseSection() {
         <h2>{copy.title}</h2>
         <p>{copy.description}</p>
       </div>
-      {/* Two desktop columns keep the four visual case studies balanced and scannable. */}
+      {/* Two desktop columns keep all four equal-height project cards balanced. */}
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-6 md:grid-cols-2">
         {copy.projects.map((project, index) => <article key={project.id} className="flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface p-4 transition-colors hover:border-accent/35 sm:p-5">
           <ProjectCover projectId={project.id} />
@@ -127,7 +137,7 @@ export default function ShowcaseSection() {
             <p className="mt-3 text-sm leading-7 text-muted">{project.summary}</p>
             <button
               type="button"
-              onClick={(event) => { playClickSound(); seeMoreRef.current = event.currentTarget; setSelectedProjectId(project.id) }}
+              onClick={(event) => openProject(project.id, event.currentTarget)}
               className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-sm font-semibold text-accent transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             >{copy.seeMore}<ArrowUpRight size={16} aria-hidden="true" /></button>
           </div>
@@ -145,9 +155,12 @@ export default function ShowcaseSection() {
           <button type="button" onClick={closeModal} aria-label={copy.close} className="icon-button shrink-0"><X size={19} /></button>
         </div>
         <p className="mt-5 text-sm leading-7 text-muted">{selectedProject.summary}</p>
+        <div className="mt-6"><ProjectCover projectId={selectedProject.id} /></div>
         <div className="mt-6 rounded-xl border border-ink/10 bg-canvas p-5">
           <h3 className="font-display text-xl font-semibold text-ink">{copy.whatIDid}</h3>
-          <p className="mt-3 text-sm leading-7 text-muted">{selectedProject.whatIDid}</p>
+          <ul className="mt-3 space-y-3">
+            {selectedProject.whatIDid.map((task) => <li key={task} className="flex gap-3 text-sm leading-7 text-muted"><span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" /><span>{task}</span></li>)}
+          </ul>
         </div>
         <div className="mt-6">
           <h3 className="mb-3 text-xs font-bold uppercase tracking-[.18em] text-muted">{copy.tools}</h3>

@@ -3,7 +3,7 @@ export type ShowcaseProjectId = 'welcome-journey' | 'email-system' | 'promo-page
 type TranslationCopy = {
   nav: Record<'about' | 'showcase' | 'experience' | 'education' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
   hero: { eyebrow: string; title: string; subheadline: string; highlights: string[]; cta: string; contact: string }
-  showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string; tools: string[] }[] }
+  showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string[]; tools: string[] }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   education: { label: string; title: string; description: string; focusAreas: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
   skills: {
@@ -28,18 +28,35 @@ export const translations = {
   showcase: {
     label: 'SELECTED WORK', title: 'CRM in practice', description: 'Practical CRM and iGaming projects shaped by customer journeys, campaign craft, and clear operations.',
     seeMore: 'See more', close: 'Close case study', caseStudy: 'CASE STUDY', whatIDid: 'What I did', tools: 'Tools',
+    // Project records separate the short card copy from modal-ready deliverables and tool lists.
     projects: [
-      { id: 'welcome-journey', title: 'Multi-Brand Welcome & Onboarding Journey (Symplify)', summary: 'Automated player onboarding flow from registration to first deposit across two casino brands.', whatIDid: 'Built journey logic and conditional branches (deposited vs. no deposit) in Symplify, structured timing and multi-channel touchpoints, and ran QA checks before launch.', tools: ['Symplify', 'HTML/CSS', 'Lifecycle Logic', 'QA Checklist'] },
-      { id: 'email-system', title: 'Responsive iGaming Promotional Email System (Brevo)', summary: 'Mobile-first HTML email templates and multi-brand campaign execution across 20,000+ active contacts.', whatIDid: 'Coded and tested responsive HTML/CSS email templates for desktop and mobile clients, added dynamic personalization fields, and executed campaigns in Brevo with link/deliverability QA.', tools: ['Brevo', 'HTML5', 'CSS3', 'Figma', 'Email QA'] },
-      { id: 'promo-pages', title: 'Promotional Landing Pages & Bonus Hub Management (CMS)', summary: 'Fast publishing and visual upkeep of promotional pages, bonus templates, and game placements.', whatIDid: 'Translated Figma layouts into WordPress and custom internal CMS pages, structured bonus terms and game/banner slots, and applied CSS fixes for responsive layout consistency.', tools: ['WordPress', 'Custom CMS', 'CSS/SCSS', 'Figma'] },
-      { id: 'reactivation-flow', title: 'Player Reactivation & Churn Prevention Flow (Lifecycle Concept)', summary: 'Structured reactivation sequence for dormant players based on inactivity windows and behavioral signals.', whatIDid: 'Mapped inactivity stages (e.g., 7d, 14d, 30d), defined tailored offer/message angles grounded in player support & verification insights, and outlined an A/B testing plan.', tools: ['Retention Logic', 'Segmentation', 'A/B Testing', 'CRM Strategy'] },
+      { id: 'welcome-journey', title: 'Multi-Brand Welcome & Onboarding Journey (Symplify)', summary: 'Automated player onboarding journey from registration to first deposit across a growing multi-brand iGaming portfolio.', whatIDid: [
+        'Built automated journey logic and conditional branches (deposited vs. no deposit) in Symplify across multiple casino brands.',
+        'Configured step timing, multi-channel touchpoints, and scalable brand-level variations.',
+        'Executed pre-launch QA checks across triggers, links, and message rendering.',
+      ], tools: ['Symplify', 'Multi-Brand Flows', 'HTML/CSS', 'QA Checklist'] },
+      { id: 'email-system', title: 'Responsive iGaming Promotional Email System (Brevo)', summary: 'Mobile-first HTML email templates and scalable multi-brand campaign execution across 20,000+ active contacts.', whatIDid: [
+        'Coded and tested responsive HTML5/CSS3 email templates adapted for multiple brand identities across desktop and mobile clients.',
+        'Configured dynamic personalization fields and audience segmentation in Brevo.',
+        'Performed pre-send QA on links, dynamic variables, assets, and deliverability.',
+      ], tools: ['Brevo', 'HTML5', 'CSS3', 'Figma', 'Email QA'] },
+      { id: 'promo-pages', title: 'Promotional Landing Pages & Bonus Hub Management (CMS)', summary: 'Fast publishing and visual upkeep of multi-brand promo pages, bonus templates, banners, and game placements.', whatIDid: [
+        'Translated Figma designs into live promotional pages and bonus templates in WordPress and custom internal CMS platforms.',
+        'Managed brand-specific banners, sliders, game placements, terms blocks, and URL routing.',
+        'Applied CSS/SCSS fixes to keep layouts consistent across screen sizes.',
+      ], tools: ['WordPress', 'Custom CMS', 'CSS/SCSS', 'Figma'] },
+      { id: 'reactivation-flow', title: 'Player Reactivation & Churn Prevention Flow (Retention Concept)', summary: 'Structured reactivation sequence for dormant players based on inactivity windows and behavioral signals.', whatIDid: [
+        'Defined inactivity stages (7d, 14d, 30d) and progressive re-engagement touchpoints.',
+        'Shaped clear, player-friendly offer and message angles informed by support and verification experience.',
+        'Outlined an A/B testing plan for subject lines, send timing, and incentives.',
+      ], tools: ['Retention Logic', 'Segmentation', 'A/B Testing', 'CRM Strategy'] },
     ],
   },
   experience: {
     label: 'EXPERIENCE', title: 'Where strategy meets execution', description: 'Building customer relationships through thoughtful campaigns, useful technology, and careful craft.',
     items: [
       { id: 'smart-software', role: 'Online Marketer / CRM Specialist', company: 'LTD. SMART SOFTWARE', period: 'Jul 2020 – Present', location: 'Tbilisi, Georgia', bullets: [
-        'Execute email campaigns in Brevo and build automated player journeys in Symplify across two online casino brands, reaching 20,000+ combined active contacts.',
+        'Execute email campaigns in Brevo and build automated player journeys in Symplify across multiple online casino brands, reaching 20,000+ combined active contacts.',
         'Manage promotional pages, bonus templates, banners, sliders, game placements, and URL routing across WordPress and custom internal CMS platforms.',
         'Design, code, test, and troubleshoot responsive HTML email templates and visual assets using HTML, CSS, JavaScript, and Figma.',
       ] },
