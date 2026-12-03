@@ -31,24 +31,24 @@ export const translations = {
     // Project records separate the short card copy from modal-ready deliverables and tool lists.
     projects: [
       { id: 'welcome-journey', title: 'Multi-Brand Welcome & Onboarding Journey (Symplify)', summary: 'Automated player onboarding journey from registration to first deposit across a growing multi-brand iGaming portfolio.', whatIDid: [
-        'Built automated journey logic and conditional branches (deposited vs. no deposit) in Symplify across multiple casino brands.',
-        'Configured step timing, multi-channel touchpoints, and scalable brand-level variations.',
-        'Executed pre-launch QA checks across triggers, links, and message rendering.',
+        'Built automated flow logic and conditional branches (deposited vs. no deposit) in Symplify across multiple casino brands.',
+        'Configured step delays, lifecycle touchpoints, and brand-adaptable variations.',
+        'Ran pre-launch QA checks across triggers, links, and template rendering.',
       ], tools: ['Symplify', 'Multi-Brand Flows', 'HTML/CSS', 'QA Checklist'] },
       { id: 'email-system', title: 'Responsive iGaming Promotional Email System (Brevo)', summary: 'Mobile-first HTML email templates and scalable multi-brand campaign execution across 20,000+ active contacts.', whatIDid: [
         'Coded and tested responsive HTML5/CSS3 email templates adapted for multiple brand identities across desktop and mobile clients.',
-        'Configured dynamic personalization fields and audience segmentation in Brevo.',
-        'Performed pre-send QA on links, dynamic variables, assets, and deliverability.',
+        'Set up dynamic personalization fields and segmented sends in Brevo.',
+        'Checked links, dynamic tags, visual assets, and deliverability readiness before launch.',
       ], tools: ['Brevo', 'HTML5', 'CSS3', 'Figma', 'Email QA'] },
       { id: 'promo-pages', title: 'Promotional Landing Pages & Bonus Hub Management (CMS)', summary: 'Fast publishing and visual upkeep of multi-brand promo pages, bonus templates, banners, and game placements.', whatIDid: [
-        'Translated Figma designs into live promotional pages and bonus templates in WordPress and custom internal CMS platforms.',
+        'Translated Figma layouts into live promotional pages and bonus templates across WordPress and custom internal CMS platforms.',
         'Managed brand-specific banners, sliders, game placements, terms blocks, and URL routing.',
-        'Applied CSS/SCSS fixes to keep layouts consistent across screen sizes.',
+        'Applied CSS/SCSS refinements so layouts stay consistent across desktop and mobile.',
       ], tools: ['WordPress', 'Custom CMS', 'CSS/SCSS', 'Figma'] },
       { id: 'reactivation-flow', title: 'Player Reactivation & Churn Prevention Flow (Retention Concept)', summary: 'Structured reactivation sequence for dormant players based on inactivity windows and behavioral signals.', whatIDid: [
-        'Defined inactivity stages (7d, 14d, 30d) and progressive re-engagement touchpoints.',
-        'Shaped clear, player-friendly offer and message angles informed by support and verification experience.',
-        'Outlined an A/B testing plan for subject lines, send timing, and incentives.',
+        'Mapped inactivity windows (7d, 14d, 30d) and progressive re-engagement steps.',
+        'Shaped clear offer and message structures informed by support and verification experience.',
+        'Outlined an A/B testing plan for subject lines, timing, and incentives.',
       ], tools: ['Retention Logic', 'Segmentation', 'A/B Testing', 'CRM Strategy'] },
     ],
   },
