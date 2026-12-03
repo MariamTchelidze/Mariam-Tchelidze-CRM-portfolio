@@ -12,7 +12,12 @@ type TranslationCopy = {
     tech: { title: string; core: string[]; extra: string[]; details: { title: string; body: string } }
     soft: { title: string; core: string[]; extra: string[]; details: { title: string; body: string } }
   }
-  contact: { label: string; title: string; description: string; cta: string }
+  contact: {
+    label: string; title: string; description: string; emailLabel: string; copy: string; copied: string; copyUnavailable: string
+    linkedin: string; github: string; availabilityTitle: string; availability: string
+    formTitle: string; nameLabel: string; namePlaceholder: string; emailFieldLabel: string; emailPlaceholder: string
+    messageLabel: string; messagePlaceholder: string; submit: string; submitConfirmation: string; validationMessage: string
+  }
 }
 
 // Keep all interface copy in one English-only typed dictionary.
@@ -101,5 +106,14 @@ export const translations = {
       details: { title: 'How I work with people', body: 'I focus on accurate QA, smooth cross-team handoffs, and clear player-facing messages informed by support and verification experience.' },
     },
   },
-  contact: { label: 'A GOOD PLACE TO START', title: 'Let’s make something meaningful.', description: 'Have a project in mind, or simply want to say hello? I’d love to hear from you.', cta: 'Say hello' },
+  // Keep contact actions and form feedback ready for the responsive recruiter contact panel.
+  contact: {
+    label: 'CONTACT', title: 'Let’s talk about CRM and lifecycle work.', description: 'For iGaming CRM and lifecycle opportunities, project conversations, or a quick introduction.',
+    emailLabel: 'Email', copy: 'Copy', copied: 'Copied', copyUnavailable: 'Copy unavailable',
+    linkedin: 'LinkedIn', github: 'GitHub', availabilityTitle: 'Open to iGaming CRM & lifecycle roles', availability: 'Remote or Tbilisi-based · Working in English',
+    formTitle: 'Send a message', nameLabel: 'Name', namePlaceholder: 'Your name', emailFieldLabel: 'Email', emailPlaceholder: 'you@example.com',
+    messageLabel: 'Message', messagePlaceholder: 'Tell me a little about the role or project...', submit: 'Prepare email',
+    submitConfirmation: 'Your email app should open with your message ready. Send it there to complete delivery.',
+    validationMessage: 'Please complete all fields with a valid email address.',
+  },
 } satisfies TranslationCopy
