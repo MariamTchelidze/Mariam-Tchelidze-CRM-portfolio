@@ -5,7 +5,7 @@ type TranslationCopy = {
   hero: { eyebrow: string; title: string; subheadline: string; highlights: string[]; cta: string; contact: string }
   showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string[]; tools: string[] }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
-  education: { label: string; title: string; description: string; focusAreas: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
+  education: { label: string; title: string; description: string; summaryLabel: string; relevanceLabel: string; items: { id: string; institution: string; period: string; qualification: string; summary: string; crmRelevance: string }[] }
   skills: {
     label: string; title: string; description: string; showMore: string; showLess: string
     crm: { title: string; handsOnTitle: string; upskillingTitle: string; handsOn: string[]; upskilling: string[]; details: { title: string; body: string } }
@@ -70,13 +70,14 @@ export const translations = {
     ],
   },
   education: {
-    label: 'EDUCATION & CERTIFICATIONS', title: 'Learning that keeps me curious', description: 'A foundation in economics, paired with practical training in digital marketing and front-end development.', focusAreas: 'Focus areas',
+    // Pair each program summary with its practical relevance to CRM delivery.
+    label: 'EDUCATION & PRACTICAL TRAINING', title: 'A strong foundation for CRM execution', description: 'Formal economics study alongside hands-on training in front-end development, digital marketing, and CMS work.', summaryLabel: 'Program summary', relevanceLabel: 'CRM relevance',
     items: [
-      { id: '10x-academy', institution: '10x Academy', period: '2025–2026', qualification: 'Diploma in Front-End Development', topics: ['HTML5', 'CSS3', 'SCSS', 'JavaScript', 'Git workflows', 'Tailwind CSS', 'React.js', 'TypeScript', 'AI workflows'] },
-      { id: 'digital-marketing', institution: 'Academy of Digital Industries', period: '2025', qualification: 'Digital Marketing Certification', topics: ['SMM', 'Google Ads', 'Meta Business Suite', 'Email & SMS Marketing'] },
-      { id: 'wordpress-ecommerce', institution: 'Academy of Digital Industries', period: '2023', qualification: 'WordPress & E-commerce Development', topics: ['Site administration', 'Themes', 'Plugins', 'Content publishing'] },
-      { id: 'women-in-tech', institution: 'BTU & Liberty Bank ("Women in Tech")', period: '2021', qualification: 'Front-End Development Program', topics: ['Core web standards', 'HTML/CSS', 'Responsive web layouts'] },
-      { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: "Bachelor's Degree in Economics (B.A.)", topics: ['Microeconomics', 'Quantitative analysis', 'Statistics', 'Business data evaluation'] },
+      { id: '10x-academy', institution: '10x Academy', period: '2025–2026', qualification: 'Diploma in Front-End Development', summary: 'Practical training in HTML5, CSS3, SCSS, JavaScript, Git workflows, Tailwind CSS, React.js, TypeScript, and AI-assisted development workflows.', crmRelevance: 'Strengthens technical fluency for responsive email templates, landing page layout checks, and faster collaboration with development and design teams.' },
+      { id: 'digital-marketing', institution: 'Academy of Digital Industries', period: '2025', qualification: 'Digital Marketing Certification', summary: 'Hands-on coursework covering SMM, Google Ads, Meta Business Suite, Email Marketing, and SMS Marketing campaigns.', crmRelevance: 'Reinforces multi-channel messaging structure, campaign planning, and audience-focused communication.' },
+      { id: 'wordpress-ecommerce', institution: 'Academy of Digital Industries', period: '2023', qualification: 'WordPress & E-commerce Development', summary: 'Practical training in WordPress administration, theme management, plugin setup, and content publishing.', crmRelevance: 'Supports fast publishing and visual upkeep of promotional pages, bonus hubs, and content blocks in CMS environments.' },
+      { id: 'women-in-tech', institution: 'BTU & Liberty Bank', period: '2021', qualification: 'Front-End Development ("Women in Tech" Program)', summary: 'Intensive program focused on core web standards, HTML/CSS fundamentals, and responsive web layouts.', crmRelevance: 'Builds early discipline in responsive structure and cross-screen visual consistency.' },
+      { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: "Bachelor's Degree in Economics (B.A.)", summary: 'Academic foundation in microeconomics, quantitative analysis, statistics, and business data evaluation.', crmRelevance: 'Supports structured thinking around player behavior, lifecycle metrics, and retention and churn concepts.' },
     ],
   },
   skills: {

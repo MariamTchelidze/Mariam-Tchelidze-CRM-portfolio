@@ -1,9 +1,9 @@
-import { Award, Calendar, ChevronDown, ChevronUp, GraduationCap } from 'lucide-react'
+import { Award, Calendar, ChevronDown, GraduationCap } from 'lucide-react'
 import { useState } from 'react'
 import { useAppContext } from '../context/AppContext'
 import { translations } from '../data/translations'
 
-// Display education and certifications in expandable cards using the fixed dark palette.
+// Present academic and practical training in expandable, mobile-friendly cards.
 export default function EducationSection() {
   const { playClickSound } = useAppContext()
   const copy = translations.education
@@ -11,6 +11,7 @@ export default function EducationSection() {
   const [expandedId, setExpandedId] = useState<string | null>('10x-academy')
 
   const toggleEducation = (id: string) => {
+    // Selecting or collapsing an education entry uses the shared opt-in sound.
     playClickSound()
     setExpandedId((current) => current === id ? null : id)
   }
@@ -43,13 +44,18 @@ export default function EducationSection() {
                 <span className="mt-1 block text-sm font-medium text-muted">{item.institution}</span>
                 <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-gold"><Calendar size={14} aria-hidden="true" />{item.period}</span>
               </span>
-              <span className="mt-1 shrink-0 text-accent" aria-hidden="true">{isExpanded ? <ChevronUp size={19} /> : <ChevronDown size={19} />}</span>
+              <ChevronDown size={19} className={`mt-1 shrink-0 text-accent transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             <div id={detailsId} hidden={!isExpanded} className="border-t border-ink/10 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><Award size={15} className="text-gold" aria-hidden="true" />{copy.focusAreas}</p>
-              <ul className="flex flex-wrap gap-2">
-                {item.topics.map((topic) => <li key={topic} className="rounded-full border border-accent/20 bg-canvas px-3 py-1.5 text-xs font-medium text-ink">{topic}</li>)}
-              </ul>
+              {/* Separate course coverage from its value in practical CRM work. */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted">{copy.summaryLabel}</p>
+                <p className="mt-2 text-sm leading-7 text-muted">{item.summary}</p>
+              </div>
+              <div className="mt-4 border-t border-ink/10 pt-4">
+                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><Award size={15} className="text-gold" aria-hidden="true" />{copy.relevanceLabel}</p>
+                <p className="mt-2 text-sm leading-7 text-ink">{item.crmRelevance}</p>
+              </div>
             </div>
           </article>
         })}
