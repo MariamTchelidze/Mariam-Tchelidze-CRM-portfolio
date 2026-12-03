@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens keep every surface and accent in one palette source. */
+:root {
+  color-scheme: light;
+  --color-bg: #F3F6EE;
+  --color-bg-rgb: 243 246 238;
+  --color-surface: #E6EFE0;
+  --color-surface-rgb: 230 239 224;
+  --color-accent: #4D7C5B;
+  --color-accent-rgb: 77 124 91;
+  --color-secondary: #B88A44;
+  --color-secondary-rgb: 184 138 68;
+  --color-text: #1D2920;
+  --color-text-rgb: 29 41 32;
+  --color-muted: #526456;
+  --color-muted-rgb: 82 100 86;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-bg: #17120F;
+  --color-bg-rgb: 23 18 15;
+  --color-surface: #231B16;
+  --color-surface-rgb: 35 27 22;
+  --color-accent: #89B894;
+  --color-accent-rgb: 137 184 148;
+  --color-secondary: #D9A760;
+  --color-secondary-rgb: 217 167 96;
+  --color-text: #F5EDE4;
+  --color-text-rgb: 245 237 228;
+  --color-muted: #B3A396;
+  --color-muted-rgb: 179 163 150;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { margin: 0; min-width: 320px; background: var(--color-bg); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+::selection { background: var(--color-accent); color: var(--color-bg); }
+
+@layer components {
+  .icon-button { @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-accent transition-colors hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent; }
+  .button-primary { @apply inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5; }
+  .button-secondary { @apply inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent; }
+  .section-wrap { @apply mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28; }
+  .section-heading { @apply mx-auto mb-12 max-w-2xl text-center; }
+  .section-heading h2 { @apply mt-3 font-display text-4xl font-medium leading-tight text-ink sm:text-6xl; }
+  .section-heading > p:last-child { @apply mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base; }
+  .eyebrow { @apply text-[10px] font-bold uppercase tracking-[.24em] text-accent; }
+  .feature-card { @apply flex min-h-[300px] flex-col justify-between rounded-2xl border border-ink/10 bg-surface/60 p-6 transition-transform hover:-translate-y-1 sm:p-8; }
+  .feature-card h3, .timeline-item h3 { @apply font-display text-2xl font-semibold text-ink; }
+  .feature-card p { @apply mt-3 text-sm leading-7 text-muted; }
+  .timeline-item { @apply relative border-l border-accent/30 pb-10 pl-7 last:pb-0; }
+  .timeline-dot { @apply absolute -left-[5px] top-1 h-[9px] w-[9px] rounded-full bg-accent ring-4 ring-canvas; }
+  .skill-pill { @apply rounded-full border border-accent/20 bg-surface px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent; }
+}
+
+.hero-grid { background-image: radial-gradient(ellipse at 85% 45%, color-mix(in srgb, var(--color-secondary) 12%, transparent), transparent 38%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
