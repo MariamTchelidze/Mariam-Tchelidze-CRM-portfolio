@@ -53,17 +53,19 @@ export const translations = {
     ],
   },
   experience: {
-    label: 'EXPERIENCE', title: 'Where strategy meets execution', description: 'Building customer relationships through thoughtful campaigns, useful technology, and careful craft.',
+    label: 'EXPERIENCE', title: 'iGaming CRM, email & front-end delivery', description: 'An expanding multi-brand CRM role supported by hands-on campaign, CMS, and responsive front-end work.',
+    // Keep role metadata and accomplishment bullets structured for the responsive experience timeline.
     items: [
       { id: 'smart-software', role: 'Online Marketer / CRM Specialist', company: 'LTD. SMART SOFTWARE', period: 'Jul 2020 – Present', location: 'Tbilisi, Georgia', bullets: [
-        'Execute email campaigns in Brevo and build automated player journeys in Symplify across multiple online casino brands, reaching 20,000+ combined active contacts.',
+        'Execute and optimize multi-channel email and SMS CRM campaigns (Brevo) and automated player journeys (Symplify) across an expanding multi-brand iGaming portfolio (20,000+ active contacts).',
+        'Build, test, and maintain responsive HTML5/CSS3 email templates and visual assets using HTML, CSS, JavaScript, and Figma.',
         'Manage promotional pages, bonus templates, banners, sliders, game placements, and URL routing across WordPress and custom internal CMS platforms.',
-        'Design, code, test, and troubleshoot responsive HTML email templates and visual assets using HTML, CSS, JavaScript, and Figma.',
+        'Track campaign performance metrics (open rate, CTR, deliverability) and run pre-launch QA checks.',
       ] },
       { id: 'acended', role: 'Front-End Developer & Template Specialist', company: 'ACENDED', period: 'Nov 2021 – Aug 2022', location: 'Tbilisi, Georgia', bullets: [
         'Developed responsive web layouts and custom HTML email templates, tested across devices and email clients.',
-        'Refactored legacy front-end code in HTML, CSS, and JavaScript to improve loading speed and visual consistency.',
-        'Supported teammates with front-end code reviews and quality assurance (QA) checks.',
+        'Refactored legacy front-end code (HTML, CSS, JavaScript) to improve loading performance and layout consistency.',
+        'Assisted teammates with front-end code reviews and quality assurance (QA) checks.',
       ] },
     ],
   },

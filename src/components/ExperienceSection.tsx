@@ -1,9 +1,9 @@
-import { Briefcase, Calendar, ChevronDown, ChevronUp, MapPin } from 'lucide-react'
+import { Briefcase, Calendar, ChevronDown, MapPin } from 'lucide-react'
 import { useState } from 'react'
 import { useAppContext } from '../context/AppContext'
 import { translations } from '../data/translations'
 
-// Present the bilingual resume entries as a compact, responsive career timeline.
+// Present the English-only CRM, CMS/email, and front-end roles as a responsive timeline.
 export default function ExperienceSection() {
   const { playClickSound } = useAppContext()
   const copy = translations.experience
@@ -11,6 +11,7 @@ export default function ExperienceSection() {
   const [expandedId, setExpandedId] = useState<string | null>('smart-software')
 
   const toggleExperience = (id: string) => {
+    // Expanding or collapsing a role uses the shared opt-in click sound.
     playClickSound()
     setExpandedId((current) => current === id ? null : id)
   }
@@ -46,7 +47,7 @@ export default function ExperienceSection() {
                   <span className="inline-flex items-center gap-2"><MapPin size={14} className="shrink-0 text-gold" aria-hidden="true" />{item.location}</span>
                 </span>
               </span>
-              <span className="mt-1 shrink-0 text-accent" aria-hidden="true">{isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}</span>
+              <ChevronDown size={20} className={`mt-1 shrink-0 text-accent transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
             <div id={detailsId} hidden={!isExpanded} className="border-t border-ink/10 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
               <ul className="space-y-3 pl-1">
