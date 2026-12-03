@@ -1,25 +1,53 @@
-# Mariam Tchelidze — CRM Portfolio
+# Mariam Tchelidze — iGaming CRM & Lifecycle Execution Specialist Portfolio
 
-A responsive, bilingual React and TypeScript portfolio built with Vite and Tailwind CSS.
+[Live demo](https://mariam-tchelidze.vercel.app)
 
-## Get started
+## Overview
+
+An English-only portfolio for international and English-speaking iGaming teams, presenting Mariam's CRM execution experience alongside practical technical skills.
+
+The portfolio covers multi-brand CRM campaign delivery in Brevo and automated player journeys in Symplify across 20,000+ active contacts, responsive HTML/CSS email templates, promotional and bonus page management in WordPress and custom CMS platforms, and continued development in retention logic and CRM analytics.
+
+## Visual and Interactive Highlights
+
+- Dark woodland chocolate palette: `#17120F` background, `#231B16` surface, `#89B894` green accent, `#D9A760` amber accent, and `#F5EDE4` / `#B3A396` text.
+- Cormorant Garamond headings and Plus Jakarta Sans body typography.
+- Clean landing URL on initial load; dropdowns and accordions start collapsed.
+- Optional click sound through `playClickSound()`.
+- Custom `MT.` browser tab icon, generated social covers, and Open Graph / Twitter metadata.
+
+## Portfolio Sections
+
+- Hero (`#hero`)
+- Selected Work and case studies (`#showcase`) with interactive detail modals
+- Experience (`#experience`)
+- Education (`#education`)
+- Skills (`#skills`)
+- Contact (`#contact`)
+
+## Tech Stack
+
+- React and TypeScript
+- Vite
+- Tailwind CSS
+- lucide-react
+
+## Local Setup
+
+Install dependencies:
 
 ```sh
 npm install
+```
+
+Start the Vite development server:
+
+```sh
 npm run dev
 ```
 
-Create and type-check the production build with:
+Create and type-check the production build:
 
 ```sh
 npm run build
-npm run preview
 ```
-
-## Project structure
-
-- `src/context/AppContext.tsx` stores the theme, language, and opt-in sound preferences.
-- `src/data/translations.ts` contains the typed English and Georgian page copy.
-- `src/components/` contains the shared navigation and footer.
-- `src/utils/lakeSound.ts` synthesizes the optional water-plop interaction sound.
-- `src/index.css` defines the light and dark palette tokens and responsive component styles.
