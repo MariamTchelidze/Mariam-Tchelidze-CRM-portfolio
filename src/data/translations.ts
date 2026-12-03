@@ -1,11 +1,21 @@
 export type Language = 'en' | 'ka'
+export type ShowcaseProjectId = 'welcome-journey' | 'email-system' | 'promo-pages' | 'reactivation-flow'
 
 // Keep page copy in one typed place so both languages stay structurally aligned.
 export const translations = {
   en: {
     nav: { about: 'About', showcase: 'Showcase', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
     hero: { eyebrow: 'CRM SPECIALIST · TBILISI, GEORGIA', title: 'Building relationships,\none thoughtful moment at a time.', description: 'I help brands turn customer understanding into meaningful experiences and lasting loyalty.', cta: 'Explore my work', contact: 'Let’s connect', note: 'Thoughtful strategy. Human connection.' },
-    showcase: { label: 'SELECTED WORK', title: 'A little of what I do', description: 'A collection of ideas and outcomes shaped around people, insight, and intentional growth.', items: [{ number: '01', title: 'Customer journeys', text: 'Mapping the moments that make every interaction feel considered.' }, { number: '02', title: 'Loyalty experiences', text: 'Creating reasons for customers to return, engage, and feel valued.' }, { number: '03', title: 'Lifecycle campaigns', text: 'Relevant communication that reaches people at the right moment.' }] },
+    showcase: {
+      label: 'SELECTED WORK', title: 'CRM in practice', description: 'Practical CRM and iGaming projects shaped by customer journeys, campaign craft, and clear operations.',
+      seeMore: 'See more', close: 'Close case study', caseStudy: 'CASE STUDY', whatIDid: 'What I did', tools: 'Tools',
+      projects: [
+        { id: 'welcome-journey', title: 'Multi-Brand Welcome & Onboarding Journey (Symplify)', summary: 'Automated player onboarding flow from registration to first deposit across two casino brands.', whatIDid: 'Built journey logic and conditional branches (deposited vs. no deposit) in Symplify, structured timing and multi-channel touchpoints, and ran QA checks before launch.', tools: ['Symplify', 'HTML/CSS', 'Lifecycle Logic', 'QA Checklist'] },
+        { id: 'email-system', title: 'Responsive iGaming Promotional Email System (Brevo)', summary: 'Mobile-first HTML email templates and multi-brand campaign execution across 20,000+ active contacts.', whatIDid: 'Coded and tested responsive HTML/CSS email templates for desktop and mobile clients, added dynamic personalization fields, and executed campaigns in Brevo with link/deliverability QA.', tools: ['Brevo', 'HTML5', 'CSS3', 'Figma', 'Email QA'] },
+        { id: 'promo-pages', title: 'Promotional Landing Pages & Bonus Hub Management (CMS)', summary: 'Fast publishing and visual upkeep of promotional pages, bonus templates, and game placements.', whatIDid: 'Translated Figma layouts into WordPress and custom internal CMS pages, structured bonus terms and game/banner slots, and applied CSS fixes for responsive layout consistency.', tools: ['WordPress', 'Custom CMS', 'CSS/SCSS', 'Figma'] },
+        { id: 'reactivation-flow', title: 'Player Reactivation & Churn Prevention Flow (Lifecycle Concept)', summary: 'Structured reactivation sequence for dormant players based on inactivity windows and behavioral signals.', whatIDid: 'Mapped inactivity stages (e.g., 7d, 14d, 30d), defined tailored offer/message angles grounded in player support & verification insights, and outlined an A/B testing plan.', tools: ['Retention Logic', 'Segmentation', 'A/B Testing', 'CRM Strategy'] },
+      ],
+    },
     experience: {
       label: 'EXPERIENCE', title: 'Where strategy meets execution', description: 'Building customer relationships through thoughtful campaigns, useful technology, and careful craft.',
       items: [
@@ -52,7 +62,16 @@ export const translations = {
   ka: {
     nav: { about: 'ჩემ შესახებ', showcase: 'ნამუშევრები', experience: 'გამოცდილება', education: 'განათლება', skills: 'უნარები', contact: 'კონტაქტი', soundOn: 'ხმის გამორთვა', soundOff: 'ხმის ჩართვა' },
     hero: { eyebrow: 'CRM სპეციალისტი · თბილისი, საქართველო', title: 'ურთიერთობები,\nერთი გააზრებული მომენტი ერთ ჯერზე.', description: 'ვეხმარები ბრენდებს, მომხმარებლის უკეთ გაგება მნიშვნელოვან გამოცდილებად და ხანგრძლივ ერთგულებად აქციონ.', cta: 'ჩემი ნამუშევრები', contact: 'დავუკავშირდეთ', note: 'გააზრებული სტრატეგია. ადამიანური კავშირი.' },
-    showcase: { label: 'რჩეული ნამუშევრები', title: 'რას ვაკეთებ', description: 'იდეები და შედეგები, რომლებიც ადამიანებზე, ხედვასა და გააზრებულ ზრდაზეა დაფუძნებული.', items: [{ number: '01', title: 'მომხმარებლის გზა', text: 'ის მომენტების დაგეგმვა, რომლებიც ურთიერთობას გააზრებულს ხდის.' }, { number: '02', title: 'ლოიალობის გამოცდილება', text: 'მომხმარებლის დაბრუნებისა და დაფასებულად შეგრძნებისთვის მიზეზების შექმნა.' }, { number: '03', title: 'მომხმარებლის ციკლის კამპანიები', text: 'მნიშვნელოვანი კომუნიკაცია საჭირო დროს.' }] },
+    showcase: {
+      label: 'რჩეული ნამუშევრები', title: 'CRM პრაქტიკაში', description: 'პრაქტიკული CRM და iGaming პროექტები მომხმარებლის გზებზე, კამპანიების ხარისხსა და გამართულ ოპერაციებზე.',
+      seeMore: 'ვრცლად', close: 'ქეისის დახურვა', caseStudy: 'ქეისი', whatIDid: 'ჩემი წვლილი', tools: 'ინსტრუმენტები',
+      projects: [
+        { id: 'welcome-journey', title: 'მრავალბრენდიანი მისალმებისა და ონბორდინგის ჯერნი (Symplify)', summary: 'მოთამაშის ავტომატიზებული ონბორდინგის გზა რეგისტრაციიდან პირველ დეპოზიტამდე ორი კაზინოს ბრენდისთვის.', whatIDid: 'ავაწყვე ჯერნის ლოგიკა და პირობითი განშტოებები (დეპოზიტი / უდეპოზიტოდ) Symplify-ში, გავწერე თაიმინგი და არხები და გავატარე QA გაშვებამდე.', tools: ['Symplify', 'HTML/CSS', 'Lifecycle Logic', 'QA Checklist'] },
+        { id: 'email-system', title: 'რესპონსიული iGaming სარეკლამო იმეილ სისტემა (Brevo)', summary: 'მობილურზე მორგებული HTML იმეილ შაბლონები და მრავალბრენდიანი კამპანიები 20,000-ზე მეტი აქტიური კონტაქტისთვის.', whatIDid: 'ავაწყვე და გავტესტე რესპონსიული HTML/CSS იმეილ შაბლონები დესკტოპისა და მობილურისთვის, ჩავსვი დინამიკური ველები და გავუშვი კამპანიები Brevo-ში QA შემოწმებით.', tools: ['Brevo', 'HTML5', 'CSS3', 'Figma', 'Email QA'] },
+        { id: 'promo-pages', title: 'სარეკლამო გვერდები და ბონუსების ჰაბის მართვა (CMS)', summary: 'სარეკლამო გვერდების, ბონუსის შაბლონებისა და თამაშების განთავსების სწრაფი გამოქვეყნება და ვიზუალური განახლება.', whatIDid: 'Figma-ს დიზაინის მიხედვით ავაწყვე გვერდები WordPress-სა და შიდა CMS-ში, დავასტრუქტურირე ბონუს პირობები და ბანერ/თამაშების ბლოკები და გავასწორე CSS დეტალები.', tools: ['WordPress', 'Custom CMS', 'CSS/SCSS', 'Figma'] },
+        { id: 'reactivation-flow', title: 'პასიური მოთამაშეების დაბრუნება და გადინების პრევენცია (Lifecycle კონცეფცია)', summary: 'პასიური მოთამაშეებისთვის დაბრუნების თანმიმდევრობა უმოქმედობის პერიოდებისა და ქცევითი სიგნალების მიხედვით.', whatIDid: 'განვსაზღვრე პასიურობის ეტაპები (7, 14, 30 დღე), შევქმენი შეთავაზებისა და მესიჯინგის სტრუქტურა საფორთის/ვერიფიკაციის გამოცდილებაზე დაყრდნობით და ჩამოვაყალიბე A/B ტესტირების გეგმა.', tools: ['Retention Logic', 'Segmentation', 'A/B Testing', 'CRM Strategy'] },
+      ],
+    },
     experience: {
       label: 'გამოცდილება', title: 'სტრატეგია და განხორციელება', description: 'მომხმარებელთან ურთიერთობების შექმნა გააზრებული კამპანიებით, სასარგებლო ტექნოლოგიებითა და ყურადღებიანი მიდგომით.',
       items: [
@@ -101,7 +120,7 @@ export const translations = {
 type TranslationCopy = {
   nav: Record<'about' | 'showcase' | 'experience' | 'education' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
   hero: { eyebrow: string; title: string; description: string; cta: string; contact: string; note: string }
-  showcase: { label: string; title: string; description: string; items: { number: string; title: string; text: string }[] }
+  showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string; tools: string[] }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   education: { label: string; title: string; description: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
   skills: {

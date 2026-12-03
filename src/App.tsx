@@ -3,6 +3,7 @@ import Footer from './components/Footer'
 import EducationSection from './components/EducationSection'
 import ExperienceSection from './components/ExperienceSection'
 import Navbar from './components/Navbar'
+import ShowcaseSection from './components/ShowcaseSection'
 import SkillsSection from './components/SkillsSection'
 import { useAppContext } from './context/AppContext'
 import { translations } from './data/translations'
@@ -41,12 +42,7 @@ export default function App() {
         <a href="#showcase" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-muted md:block" aria-label="Scroll to selected work"><ArrowDownRight size={20} /></a>
       </section>
 
-      <section id="showcase" className="section-wrap">
-        <div className="section-heading"><p className="eyebrow">{copy.showcase.label}</p><h2>{copy.showcase.title}</h2><p>{copy.showcase.description}</p></div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {copy.showcase.items.map((item, index) => <article key={item.number} className={`feature-card ${index === 1 ? 'md:translate-y-8' : ''}`}><span className="font-display text-4xl text-accent/70">{item.number}</span><div className="mt-14"><h3>{item.title}</h3><p>{item.text}</p></div><div className="mt-7 h-px w-full bg-ink/10"><div className="h-px w-1/3 bg-accent" /></div></article>)}
-        </div>
-      </section>
+      <ShowcaseSection />
 
       <ExperienceSection />
       <EducationSection />
