@@ -3,7 +3,7 @@ export type Language = 'en' | 'ka'
 // Keep page copy in one typed place so both languages stay structurally aligned.
 export const translations = {
   en: {
-    nav: { about: 'About', showcase: 'Showcase', experience: 'Experience', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
+    nav: { about: 'About', showcase: 'Showcase', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
     hero: { eyebrow: 'CRM SPECIALIST · TBILISI, GEORGIA', title: 'Building relationships,\none thoughtful moment at a time.', description: 'I help brands turn customer understanding into meaningful experiences and lasting loyalty.', cta: 'Explore my work', contact: 'Let’s connect', note: 'Thoughtful strategy. Human connection.' },
     showcase: { label: 'SELECTED WORK', title: 'A little of what I do', description: 'A collection of ideas and outcomes shaped around people, insight, and intentional growth.', items: [{ number: '01', title: 'Customer journeys', text: 'Mapping the moments that make every interaction feel considered.' }, { number: '02', title: 'Loyalty experiences', text: 'Creating reasons for customers to return, engage, and feel valued.' }, { number: '03', title: 'Lifecycle campaigns', text: 'Relevant communication that reaches people at the right moment.' }] },
     experience: {
@@ -21,11 +21,21 @@ export const translations = {
         ] },
       ],
     },
+    education: {
+      label: 'EDUCATION & CERTIFICATIONS', title: 'Learning that keeps me curious', description: 'A foundation in economics, paired with practical training in digital marketing and front-end development.',
+      items: [
+        { id: '10x-academy', institution: '10x Academy', period: '2025–2026', qualification: 'Diploma in Front-End Development', topics: ['HTML5', 'CSS3', 'SCSS', 'JavaScript', 'Git workflows', 'Tailwind CSS', 'React.js', 'TypeScript', 'AI workflows'] },
+        { id: 'digital-marketing', institution: 'Academy of Digital Industries', period: '2025', qualification: 'Digital Marketing Certification', topics: ['SMM', 'Google Ads', 'Meta Business Suite', 'Email & SMS Marketing'] },
+        { id: 'wordpress-ecommerce', institution: 'Academy of Digital Industries', period: '2023', qualification: 'WordPress & E-commerce Development', topics: ['Site administration', 'Themes', 'Plugins', 'Content publishing'] },
+        { id: 'women-in-tech', institution: 'BTU & Liberty Bank ("Women in Tech")', period: '2021', qualification: 'Front-End Development Program', topics: ['Core web standards', 'HTML/CSS', 'Responsive web layouts'] },
+        { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: "Bachelor's Degree in Economics (B.A.)", topics: ['Microeconomics', 'Quantitative analysis', 'Statistics', 'Business data evaluation'] },
+      ],
+    },
     skills: { label: 'WHAT I BRING', title: 'A balance of heart & insight', items: ['CRM strategy', 'Customer journeys', 'Lifecycle marketing', 'Segmentation', 'Campaign planning', 'Customer retention', 'Audience insights', 'Cross-team collaboration'] },
     contact: { label: 'A GOOD PLACE TO START', title: 'Let’s make something meaningful.', description: 'Have a project in mind, or simply want to say hello? I’d love to hear from you.', cta: 'Say hello' },
   },
   ka: {
-    nav: { about: 'ჩემ შესახებ', showcase: 'ნამუშევრები', experience: 'გამოცდილება', skills: 'უნარები', contact: 'კონტაქტი', soundOn: 'ხმის გამორთვა', soundOff: 'ხმის ჩართვა' },
+    nav: { about: 'ჩემ შესახებ', showcase: 'ნამუშევრები', experience: 'გამოცდილება', education: 'განათლება', skills: 'უნარები', contact: 'კონტაქტი', soundOn: 'ხმის გამორთვა', soundOff: 'ხმის ჩართვა' },
     hero: { eyebrow: 'CRM სპეციალისტი · თბილისი, საქართველო', title: 'ურთიერთობები,\nერთი გააზრებული მომენტი ერთ ჯერზე.', description: 'ვეხმარები ბრენდებს, მომხმარებლის უკეთ გაგება მნიშვნელოვან გამოცდილებად და ხანგრძლივ ერთგულებად აქციონ.', cta: 'ჩემი ნამუშევრები', contact: 'დავუკავშირდეთ', note: 'გააზრებული სტრატეგია. ადამიანური კავშირი.' },
     showcase: { label: 'რჩეული ნამუშევრები', title: 'რას ვაკეთებ', description: 'იდეები და შედეგები, რომლებიც ადამიანებზე, ხედვასა და გააზრებულ ზრდაზეა დაფუძნებული.', items: [{ number: '01', title: 'მომხმარებლის გზა', text: 'ის მომენტების დაგეგმვა, რომლებიც ურთიერთობას გააზრებულს ხდის.' }, { number: '02', title: 'ლოიალობის გამოცდილება', text: 'მომხმარებლის დაბრუნებისა და დაფასებულად შეგრძნებისთვის მიზეზების შექმნა.' }, { number: '03', title: 'მომხმარებლის ციკლის კამპანიები', text: 'მნიშვნელოვანი კომუნიკაცია საჭირო დროს.' }] },
     experience: {
@@ -43,16 +53,27 @@ export const translations = {
         ] },
       ],
     },
+    education: {
+      label: 'განათლება და სერტიფიკატები', title: 'სწავლა, რომელიც ცნობისმოყვარეობას მიძლიერებს', description: 'ეკონომიკის აკადემიური საფუძველი და პრაქტიკული სწავლება ციფრულ მარკეტინგსა და front-end დეველოპმენტში.',
+      items: [
+        { id: '10x-academy', institution: '10x Academy', period: '2025–2026', qualification: 'ფრონტ-ენდ დეველოპმენტის დიპლომი', topics: ['HTML5', 'CSS3', 'SCSS', 'JavaScript', 'Git workflow-ები', 'Tailwind CSS', 'React.js', 'TypeScript', 'AI workflow-ები'] },
+        { id: 'digital-marketing', institution: 'Academy of Digital Industries', period: '2025', qualification: 'ციფრული მარკეტინგის სერტიფიკატი', topics: ['სოციალური მედიის მარკეტინგი (SMM)', 'Google Ads', 'Meta Business Suite', 'ელფოსტისა და SMS მარკეტინგი'] },
+        { id: 'wordpress-ecommerce', institution: 'Academy of Digital Industries', period: '2023', qualification: 'WordPress და ელ-კომერციის დეველოპმენტი', topics: ['საიტის ადმინისტრირება', 'თემები', 'პლაგინები', 'კონტენტის გამოქვეყნება'] },
+        { id: 'women-in-tech', institution: 'BTU & Liberty Bank ("Women in Tech")', period: '2021', qualification: 'ფრონტ-ენდ დეველოპმენტის პროგრამა', topics: ['ვებ სტანდარტების საფუძვლები', 'HTML/CSS', 'ადაპტური ვებგვერდის განლაგება'] },
+        { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: 'ბაკალავრის ხარისხი ეკონომიკაში', topics: ['მიკროეკონომიკა', 'რაოდენობრივი ანალიზი', 'სტატისტიკა', 'ბიზნეს მონაცემების შეფასება'] },
+      ],
+    },
     skills: { label: 'ჩემი ძლიერი მხარეები', title: 'ინტუიციისა და ანალიტიკის ბალანსი', items: ['CRM სტრატეგია', 'მომხმარებლის გზა', 'მომხმარებლის ციკლის მარკეტინგი', 'სეგმენტაცია', 'კამპანიების დაგეგმვა', 'მომხმარებლის შენარჩუნება', 'აუდიტორიის ანალიტიკა', 'გუნდებთან თანამშრომლობა'] },
     contact: { label: 'დასაწყისისთვის', title: 'შევქმნათ რაიმე მნიშვნელოვანი.', description: 'გაქვთ იდეა ან უბრალოდ მოკითხვა გინდათ? სიამოვნებით მოგისმენთ.', cta: 'მომწერეთ' },
   },
 } satisfies Record<Language, TranslationCopy>
 
 type TranslationCopy = {
-  nav: Record<'about' | 'showcase' | 'experience' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
+  nav: Record<'about' | 'showcase' | 'experience' | 'education' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
   hero: { eyebrow: string; title: string; description: string; cta: string; contact: string; note: string }
   showcase: { label: string; title: string; description: string; items: { number: string; title: string; text: string }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
+  education: { label: string; title: string; description: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
   skills: { label: string; title: string; items: string[] }
   contact: { label: string; title: string; description: string; cta: string }
 }

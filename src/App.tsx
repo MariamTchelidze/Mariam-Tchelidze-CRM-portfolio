@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react'
 import Footer from './components/Footer'
+import EducationSection from './components/EducationSection'
 import ExperienceSection from './components/ExperienceSection'
 import Navbar from './components/Navbar'
 import { useAppContext } from './context/AppContext'
@@ -47,6 +48,7 @@ export default function App() {
       </section>
 
       <ExperienceSection />
+      <EducationSection />
 
       <section id="skills" className="section-wrap">
         <div className="section-heading"><p className="eyebrow">{copy.skills.label}</p><h2>{copy.skills.title}</h2></div>

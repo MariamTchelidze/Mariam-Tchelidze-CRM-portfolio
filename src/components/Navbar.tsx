@@ -11,7 +11,7 @@ export default function Navbar() {
     <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8" aria-label="Main navigation">
       <a href="#about" className="font-display text-2xl font-semibold tracking-wide text-ink" onClick={playClickSound}>MT<span className="text-accent">.</span></a>
       <div className="hidden items-center gap-6 md:flex">
-        {(['about', 'showcase', 'experience', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="text-xs font-semibold tracking-wide text-muted transition-colors hover:text-accent">{copy.nav[item]}</a>)}
+        {(['about', 'showcase', 'experience', 'education', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="text-xs font-semibold tracking-wide text-muted transition-colors hover:text-accent">{copy.nav[item]}</a>)}
       </div>
       <div className="flex items-center gap-1 sm:gap-2">
         <div className="flex items-center rounded-full bg-surface p-1 text-xs font-semibold" aria-label="Language">
@@ -22,7 +22,7 @@ export default function Navbar() {
       </div>
     </nav>
     <div className="flex gap-5 overflow-x-auto px-5 pb-3 md:hidden">
-      {(['about', 'showcase', 'experience', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="shrink-0 text-xs font-semibold text-muted">{copy.nav[item]}</a>)}
+      {(['about', 'showcase', 'experience', 'education', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="shrink-0 text-xs font-semibold text-muted">{copy.nav[item]}</a>)}
     </div>
   </header>
 }
