@@ -9,7 +9,8 @@ export default function App() {
   const { language, playClickSound } = useAppContext()
   const copy = translations[language]
 
-  return <div className="min-h-screen bg-canvas text-ink transition-colors duration-300">
+  // The root permanently opts into the woodland dark theme and palette tokens.
+  return <div className="dark min-h-screen bg-canvas text-ink">
     <Navbar />
     <main>
       <section id="about" className="hero-grid relative overflow-hidden">

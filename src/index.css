@@ -2,27 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens keep every surface and accent in one palette source. */
+/* The woodland palette is the only theme; these tokens intentionally have no light variant. */
 :root {
-  color-scheme: light;
-  --color-bg: #F3F6EE;
-  --color-bg-rgb: 243 246 238;
-  --color-surface: #E6EFE0;
-  --color-surface-rgb: 230 239 224;
-  --color-accent: #4D7C5B;
-  --color-accent-rgb: 77 124 91;
-  --color-secondary: #B88A44;
-  --color-secondary-rgb: 184 138 68;
-  --color-text: #1D2920;
-  --color-text-rgb: 29 41 32;
-  --color-muted: #526456;
-  --color-muted-rgb: 82 100 86;
-  font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-.dark {
   color-scheme: dark;
   --color-bg: #17120F;
   --color-bg-rgb: 23 18 15;
@@ -36,6 +17,9 @@
   --color-text-rgb: 245 237 228;
   --color-muted: #B3A396;
   --color-muted-rgb: 179 163 150;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 * { box-sizing: border-box; }

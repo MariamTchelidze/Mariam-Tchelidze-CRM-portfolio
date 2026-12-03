@@ -1,11 +1,10 @@
-import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
+import { Volume2, VolumeX } from 'lucide-react'
 import { useAppContext } from '../context/AppContext'
 import { translations } from '../data/translations'
 
 export default function Navbar() {
-  const { theme, setTheme, language, setLanguage, soundEnabled, setSoundEnabled, playClickSound } = useAppContext()
+  const { language, setLanguage, soundEnabled, setSoundEnabled, playClickSound } = useAppContext()
   const copy = translations[language]
-  const toggleTheme = () => { playClickSound(); setTheme(theme === 'light' ? 'dark' : 'light') }
   const toggleSound = () => { playClickSound(); setSoundEnabled(!soundEnabled) }
 
   return <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/90 backdrop-blur-md">
@@ -19,7 +18,6 @@ export default function Navbar() {
           <button className={`rounded-full px-2 py-1 ${language === 'en' ? 'bg-canvas text-accent shadow-sm' : 'text-muted'}`} aria-pressed={language === 'en'} onClick={() => { playClickSound(); setLanguage('en') }}>EN</button>
           <button className={`rounded-full px-2 py-1 ${language === 'ka' ? 'bg-canvas text-accent shadow-sm' : 'text-muted'}`} aria-pressed={language === 'ka'} onClick={() => { playClickSound(); setLanguage('ka') }}>ქარ</button>
         </div>
-        <button className="icon-button" onClick={toggleTheme} aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}</button>
         <button className="icon-button" onClick={toggleSound} aria-label={soundEnabled ? copy.nav.soundOn : copy.nav.soundOff} aria-pressed={soundEnabled}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
       </div>
     </nav>
