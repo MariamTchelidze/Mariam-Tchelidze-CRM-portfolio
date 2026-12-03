@@ -8,9 +8,9 @@ type TranslationCopy = {
   education: { label: string; title: string; description: string; summaryLabel: string; relevanceLabel: string; items: { id: string; institution: string; period: string; qualification: string; summary: string; crmRelevance: string }[] }
   skills: {
     label: string; title: string; description: string; showMore: string; showLess: string
-    crm: { title: string; handsOnTitle: string; upskillingTitle: string; handsOn: string[]; upskilling: string[]; details: { title: string; body: string } }
-    tech: { title: string; items: string[]; details: { title: string; body: string } }
-    soft: { title: string; items: string[]; details: { title: string; body: string } }
+    crm: { title: string; core: string[]; extra: string[]; details: { title: string; body: string } }
+    tech: { title: string; core: string[]; extra: string[]; details: { title: string; body: string } }
+    soft: { title: string; core: string[]; extra: string[]; details: { title: string; body: string } }
   }
   contact: { label: string; title: string; description: string; cta: string }
 }
@@ -80,20 +80,26 @@ export const translations = {
       { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: "Bachelor's Degree in Economics (B.A.)", summary: 'Academic foundation in microeconomics, quantitative analysis, statistics, and business data evaluation.', crmRelevance: 'Supports structured thinking around player behavior, lifecycle metrics, and retention and churn concepts.' },
     ],
   },
+  // Keep the three English skill categories and their dropdown context together.
   skills: {
     label: 'MY TOOLKIT', title: 'Skills with a customer-first focus', description: 'A practical mix of CRM delivery, technical fluency, and thoughtful collaboration.',
     showMore: 'Show more', showLess: 'Show less',
     crm: {
-      title: 'CRM Skills', handsOnTitle: 'Hands-on', upskillingTitle: 'Upskilling',
-      handsOn: ['Brevo Campaign Execution', 'Symplify Player Journeys', 'Responsive Email Production', 'WordPress & Custom CMS', 'Promo & Bonus Pages', 'Multi-Brand Operations (20k+ Contacts)', 'Email QA & Deliverability Checks'],
-      upskilling: ['CRM Strategy & Lifecycle Flows', 'Retention & Reactivation Logic', 'KPI & Campaign Analytics', 'Smartico (Theoretical)', 'Customer.io (Learning)'],
-      details: { title: 'Daily delivery and active learning', body: 'My hands-on work covers Brevo campaigns, Symplify player journeys, responsive emails, and promotional and bonus pages in WordPress and custom CMS platforms across 20k+ contacts. Alongside daily execution, I am actively building my knowledge of CRM strategy, retention and reactivation logic, KPIs, Smartico, and Customer.io.' },
+      title: 'CRM Skills',
+      core: ['Brevo Campaigns', 'Symplify Journeys', 'Responsive Emails', 'WordPress & CMS', 'Multi-Brand CRM (20k+)'],
+      extra: ['Promo & Bonus Pages', 'Email QA & Deliverability', 'Lifecycle & Retention Logic', 'CRM KPIs & Analytics', 'Smartico & Customer.io (Learning)'],
+      details: { title: 'Hands-on execution and active learning', body: 'I execute Brevo campaigns, Symplify journeys, responsive emails, and CMS work across a growing multi-brand portfolio. I am actively building my knowledge of retention logic, lifecycle metrics, and platforms including Smartico and Customer.io.' },
     },
     tech: {
-      title: 'Tech Skills', items: ['HTML5', 'CSS3 & SCSS', 'JavaScript', 'React & TypeScript', 'Figma', 'WordPress / CMS', 'AI Workflows (Claude / Gemini / Codex)'],
-      details: { title: 'How Tech Skills Improve My CRM Workflow', body: 'Understanding HTML/CSS, Figma, CMS tools, and AI workflows helps me catch template issues during QA, make small visual fixes quickly, and hand work off smoothly across teams. My main focus remains CRM execution and growth.' },
+      title: 'Tech Skills',
+      core: ['HTML5 & CSS3/SCSS', 'JavaScript', 'React & TypeScript', 'Figma', 'WordPress / CMS'],
+      extra: ['AI Workflows (Claude / Gemini / Codex)'],
+      details: { title: 'How Tech Skills Improve My CRM Workflow', body: 'Knowing HTML/CSS, layout structure, Figma, CMS tools, and AI workflows helps me spot template and promo issues early, make quick visual adjustments, and collaborate smoothly with developers and designers. CRM execution and player lifecycle work remain my primary focus.' },
     },
-    soft: { title: 'Soft Skills', items: ['Attention to Detail & QA', 'Cross-Team Collaboration', 'Adaptability & Self-Learning', 'Clear Player Communication'], details: { title: 'How I work with people', body: 'I bring care to detail-oriented QA, coordinate smoothly with teammates, and keep learning independently as tools and needs change. I also aim for clear, considerate communication with players.' } },
+    soft: {
+      title: 'Soft Skills', core: ['Attention to Detail & QA', 'Cross-Team Collaboration', 'Adaptability & Self-Learning', 'Clear Player Communication'], extra: [],
+      details: { title: 'How I work with people', body: 'I focus on accurate QA, smooth cross-team handoffs, and clear player-facing messages informed by support and verification experience.' },
+    },
   },
   contact: { label: 'A GOOD PLACE TO START', title: 'Let’s make something meaningful.', description: 'Have a project in mind, or simply want to say hello? I’d love to hear from you.', cta: 'Say hello' },
 } satisfies TranslationCopy

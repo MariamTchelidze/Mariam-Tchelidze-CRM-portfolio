@@ -1,4 +1,4 @@
-import { ChevronDown, Code2, HeartHandshake, Layers, Sparkles, type LucideIcon } from 'lucide-react'
+import { ChevronDown, Code2, HeartHandshake, Sparkles, type LucideIcon } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { useAppContext } from '../context/AppContext'
 import { translations } from '../data/translations'
@@ -55,13 +55,13 @@ function SkillCard({ id, title, icon: Icon, preview, extraCount, details, isOpen
       onClick={() => onToggle(id)}
       className="mt-4 flex w-full items-center justify-between gap-3 border-t border-ink/10 pt-3 text-left text-sm font-semibold text-accent transition-colors hover:text-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
     >
-      <span>{isOpen ? showLess : `${showMore} (+${extraCount})`}</span>
+      <span>{isOpen ? showLess : extraCount > 0 ? `${showMore} (+${extraCount})` : showMore}</span>
       <ChevronDown size={18} className={`shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
     </button>
   </article>
 }
 
-// Show a short bilingual skill preview and keep additional context in each card dropdown.
+// Show English core skills first and keep extra skills and context in each dropdown.
 export default function SkillsSection() {
   const { playClickSound } = useAppContext()
   const copy = translations.skills
@@ -85,14 +85,6 @@ export default function SkillsSection() {
   }
 
   const pillProps = { selectedSkill, onSelect: handleSkillClick }
-  // Preview only four CRM and five tech skills; the remainder moves into the animated panels.
-  const crmPreview = copy.crm.handsOn.slice(0, 4)
-  const crmMoreHandsOn = copy.crm.handsOn.slice(4)
-  const techPreview = copy.tech.items.slice(0, 5)
-  const techRemaining = copy.tech.items.slice(5)
-  const softPreview = copy.soft.items.slice(0, 3)
-  const softRemaining = copy.soft.items.slice(3)
-
   return <section id="skills" className="bg-canvas">
     <div className="section-wrap">
       <div className="section-heading">
@@ -103,49 +95,41 @@ export default function SkillsSection() {
       {/* Start cards at their own compact heights; only the opened card grows. */}
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 lg:grid-cols-3">
         <SkillCard
-          id="crm" title={copy.crm.title} icon={Sparkles} extraCount={crmMoreHandsOn.length + copy.crm.upskilling.length}
+          id="crm" title={copy.crm.title} icon={Sparkles} extraCount={copy.crm.extra.length}
           details={<>
-            <div>
-              <h4 className="mb-2 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-muted"><Layers size={13} className="text-gold" aria-hidden="true" />{copy.crm.handsOnTitle}</h4>
-              <PillList items={crmMoreHandsOn} {...pillProps} />
-            </div>
-            <div>
-              <h4 className="mb-2 text-[11px] font-bold uppercase tracking-wider text-muted">{copy.crm.upskillingTitle}</h4>
-              <PillList items={copy.crm.upskilling} {...pillProps} />
-            </div>
+            <PillList items={copy.crm.extra} {...pillProps} />
             <div className="border-t border-ink/10 pt-3">
               <h4 className="font-display text-base font-semibold text-ink">{copy.crm.details.title}</h4>
               <p className="mt-2 text-xs leading-6 text-muted">{copy.crm.details.body}</p>
             </div>
           </>}
           isOpen={openDetails.has('crm')} showMore={copy.showMore} showLess={copy.showLess} onToggle={handleDetailsToggle}
-          preview={<PillList items={crmPreview} {...pillProps} />}
+          preview={<PillList items={copy.crm.core} {...pillProps} />}
         />
 
         <SkillCard
-          id="tech" title={copy.tech.title} icon={Code2} extraCount={techRemaining.length}
+          id="tech" title={copy.tech.title} icon={Code2} extraCount={copy.tech.extra.length}
           details={<>
-            <PillList items={techRemaining} {...pillProps} />
+            <PillList items={copy.tech.extra} {...pillProps} />
             <div className="border-t border-ink/10 pt-3">
               <h4 className="font-display text-base font-semibold leading-snug text-ink">{copy.tech.details.title}</h4>
               <p className="mt-2 text-xs leading-6 text-muted">{copy.tech.details.body}</p>
             </div>
           </>}
           isOpen={openDetails.has('tech')} showMore={copy.showMore} showLess={copy.showLess} onToggle={handleDetailsToggle}
-          preview={<PillList items={techPreview} {...pillProps} />}
+          preview={<PillList items={copy.tech.core} {...pillProps} />}
         />
 
         <SkillCard
-          id="soft" title={copy.soft.title} icon={HeartHandshake} extraCount={softRemaining.length}
+          id="soft" title={copy.soft.title} icon={HeartHandshake} extraCount={copy.soft.extra.length}
           details={<>
-            <PillList items={softRemaining} {...pillProps} />
             <div className="border-t border-ink/10 pt-3">
               <h4 className="font-display text-base font-semibold leading-snug text-ink">{copy.soft.details.title}</h4>
               <p className="mt-2 text-xs leading-6 text-muted">{copy.soft.details.body}</p>
             </div>
           </>}
           isOpen={openDetails.has('soft')} showMore={copy.showMore} showLess={copy.showLess} onToggle={handleDetailsToggle}
-          preview={<PillList items={softPreview} {...pillProps} />}
+          preview={<PillList items={copy.soft.core} {...pillProps} />}
         />
       </div>
     </div>
