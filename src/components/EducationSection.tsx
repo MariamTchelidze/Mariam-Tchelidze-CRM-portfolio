@@ -5,8 +5,8 @@ import { translations } from '../data/translations'
 
 // Display education and certifications in expandable cards using the fixed dark palette.
 export default function EducationSection() {
-  const { language, playClickSound } = useAppContext()
-  const copy = translations[language].education
+  const { playClickSound } = useAppContext()
+  const copy = translations.education
   // Keep the latest program selected initially so its study topics are immediately visible.
   const [expandedId, setExpandedId] = useState<string | null>('10x-academy')
 
@@ -46,7 +46,7 @@ export default function EducationSection() {
               <span className="mt-1 shrink-0 text-accent" aria-hidden="true">{isExpanded ? <ChevronUp size={19} /> : <ChevronDown size={19} />}</span>
             </button>
             <div id={detailsId} hidden={!isExpanded} className="border-t border-ink/10 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><Award size={15} className="text-gold" aria-hidden="true" />{language === 'en' ? 'Focus areas' : 'სასწავლო მიმართულებები'}</p>
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted"><Award size={15} className="text-gold" aria-hidden="true" />{copy.focusAreas}</p>
               <ul className="flex flex-wrap gap-2">
                 {item.topics.map((topic) => <li key={topic} className="rounded-full border border-accent/20 bg-canvas px-3 py-1.5 text-xs font-medium text-ink">{topic}</li>)}
               </ul>

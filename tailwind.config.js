@@ -13,8 +13,8 @@ export default {
         muted: 'rgb(var(--color-muted-rgb) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Noto Sans Georgian', 'sans-serif'],
-        display: ['Cormorant Garamond', 'Noto Serif Georgian', 'serif'],
+        sans: ['Plus Jakarta Sans', 'sans-serif'],
+        display: ['Cormorant Garamond', 'serif'],
       },
     },
   },

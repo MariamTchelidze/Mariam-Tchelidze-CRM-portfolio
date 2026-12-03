@@ -63,8 +63,8 @@ function SkillCard({ id, title, icon: Icon, preview, extraCount, details, isOpen
 
 // Show a short bilingual skill preview and keep additional context in each card dropdown.
 export default function SkillsSection() {
-  const { language, playClickSound } = useAppContext()
-  const copy = translations[language].skills
+  const { playClickSound } = useAppContext()
+  const copy = translations.skills
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   // Track dropdowns independently so expanding one card does not stretch its neighbors.
   const [openDetails, setOpenDetails] = useState<Set<string>>(() => new Set())

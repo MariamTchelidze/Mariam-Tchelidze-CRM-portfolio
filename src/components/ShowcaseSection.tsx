@@ -54,8 +54,8 @@ function ProjectCover({ projectId }: { projectId: ShowcaseProjectId }) {
 
 // Show a focused, keyboard-accessible case study and restore focus when it closes.
 export default function ShowcaseSection() {
-  const { language, playClickSound } = useAppContext()
-  const copy = translations[language].showcase
+  const { playClickSound } = useAppContext()
+  const copy = translations.showcase
   const [selectedProjectId, setSelectedProjectId] = useState<ShowcaseProjectId | null>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const seeMoreRef = useRef<HTMLButtonElement | null>(null)

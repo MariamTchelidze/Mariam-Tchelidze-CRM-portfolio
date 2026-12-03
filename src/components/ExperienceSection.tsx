@@ -5,8 +5,8 @@ import { translations } from '../data/translations'
 
 // Present the bilingual resume entries as a compact, responsive career timeline.
 export default function ExperienceSection() {
-  const { language, playClickSound } = useAppContext()
-  const copy = translations[language].experience
+  const { playClickSound } = useAppContext()
+  const copy = translations.experience
   // Keep the current role open initially and let visitors expand one card at a time.
   const [expandedId, setExpandedId] = useState<string | null>('smart-software')
 

@@ -9,8 +9,8 @@ import { useAppContext } from './context/AppContext'
 import { translations } from './data/translations'
 
 export default function App() {
-  const { language, playClickSound } = useAppContext()
-  const copy = translations[language]
+  const { playClickSound } = useAppContext()
+  const copy = translations
 
   // The root permanently opts into the woodland dark theme and palette tokens.
   return <div className="dark min-h-screen bg-canvas text-ink">
@@ -34,7 +34,7 @@ export default function App() {
               <div className="absolute inset-x-8 bottom-0 h-[72%] rounded-t-[48%] bg-gradient-to-b from-accent/25 to-accent/5" />
               <div className="absolute left-1/2 top-[22%] h-28 w-28 -translate-x-1/2 rounded-full bg-gold/45 blur-[1px]" />
               <div className="absolute inset-x-0 bottom-[18%] text-center font-display text-6xl text-accent/80">M.</div>
-              <div className="absolute bottom-8 left-0 right-0 text-center text-[10px] font-semibold uppercase tracking-[.25em] text-muted">{language === 'en' ? 'Curiosity · Care · Clarity' : 'ცნობისმოყვარეობა · ზრუნვა · სიცხადე'}</div>
+              <div className="absolute bottom-8 left-0 right-0 text-center text-[10px] font-semibold uppercase tracking-[.25em] text-muted">Curiosity · Care · Clarity</div>
             </div>
             <div className="absolute -right-3 top-12 rounded-full border border-ink/10 bg-canvas/90 px-4 py-2 text-xs text-muted shadow-sm">01 / 05</div>
           </div>

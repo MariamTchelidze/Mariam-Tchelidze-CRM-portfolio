@@ -3,8 +3,8 @@ import { useAppContext } from '../context/AppContext'
 import { translations } from '../data/translations'
 
 export default function Navbar() {
-  const { language, setLanguage, soundEnabled, setSoundEnabled, playClickSound } = useAppContext()
-  const copy = translations[language]
+  const { soundEnabled, setSoundEnabled, playClickSound } = useAppContext()
+  const copy = translations
   const toggleSound = () => { playClickSound(); setSoundEnabled(!soundEnabled) }
 
   return <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/90 backdrop-blur-md">
@@ -14,10 +14,6 @@ export default function Navbar() {
         {(['about', 'showcase', 'experience', 'education', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="text-xs font-semibold tracking-wide text-muted transition-colors hover:text-accent">{copy.nav[item]}</a>)}
       </div>
       <div className="flex items-center gap-1 sm:gap-2">
-        <div className="flex items-center rounded-full bg-surface p-1 text-xs font-semibold" aria-label="Language">
-          <button className={`rounded-full px-2 py-1 ${language === 'en' ? 'bg-canvas text-accent shadow-sm' : 'text-muted'}`} aria-pressed={language === 'en'} onClick={() => { playClickSound(); setLanguage('en') }}>EN</button>
-          <button className={`rounded-full px-2 py-1 ${language === 'ka' ? 'bg-canvas text-accent shadow-sm' : 'text-muted'}`} aria-pressed={language === 'ka'} onClick={() => { playClickSound(); setLanguage('ka') }}>ქარ</button>
-        </div>
         <button className="icon-button" onClick={toggleSound} aria-label={soundEnabled ? copy.nav.soundOn : copy.nav.soundOff} aria-pressed={soundEnabled}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
       </div>
     </nav>
