@@ -2,7 +2,7 @@ export type ShowcaseProjectId = 'welcome-journey' | 'email-system' | 'promo-page
 
 type TranslationCopy = {
   nav: Record<'about' | 'showcase' | 'experience' | 'education' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
-  hero: { eyebrow: string; title: string; subheadline: string; description: string; cta: string; contact: string; note: string }
+  hero: { eyebrow: string; title: string; subheadline: string; highlights: string[]; cta: string; contact: string }
   showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string; tools: string[] }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   education: { label: string; title: string; description: string; focusAreas: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
@@ -19,12 +19,11 @@ type TranslationCopy = {
 export const translations = {
   nav: { about: 'About', showcase: 'Showcase', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
   hero: {
-    eyebrow: 'iGAMING CRM SPECIALIST · INTERNATIONAL TEAMS',
-    title: 'Player lifecycle campaigns,\nbuilt to move fast.',
-    subheadline: 'iGaming CRM execution for international, English-speaking teams.',
-    description: 'I run Brevo campaigns and automated Symplify journeys across two casino brands and 20,000+ active contacts. Responsive HTML/CSS emails and WordPress or custom CMS promo pages, supported by Figma handoffs and QA, keep day-to-day CRM delivery moving.',
-    cta: 'View selected work', contact: 'Contact me',
-    note: 'Growing in retention and reactivation logic, CRM KPIs (retention, churn, conversion, NGR/GGR), and lifecycle tooling.',
+    eyebrow: 'iGaming CRM & Lifecycle Execution Specialist',
+    title: 'Lifecycle campaigns, player journeys & fast CRM execution.',
+    subheadline: 'Hands-on CRM campaign delivery (Brevo), automated player flows (Symplify), responsive HTML emails, and CMS promo management across multi-brand iGaming operations—paired with ongoing growth in retention logic and CRM analytics.',
+    highlights: ['20k+ Active Contacts', 'Brevo & Symplify', 'HTML, CSS & CMS'],
+    cta: 'Explore Selected Work', contact: 'Get in Touch',
   },
   showcase: {
     label: 'SELECTED WORK', title: 'CRM in practice', description: 'Practical CRM and iGaming projects shaped by customer journeys, campaign craft, and clear operations.',

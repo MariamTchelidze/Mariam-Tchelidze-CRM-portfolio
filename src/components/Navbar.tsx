@@ -9,7 +9,7 @@ export default function Navbar() {
 
   return <header className="sticky top-0 z-50 border-b border-ink/10 bg-canvas/90 backdrop-blur-md">
     <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8" aria-label="Main navigation">
-      <a href="#about" className="font-display text-2xl font-semibold tracking-wide text-ink" onClick={playClickSound}>MT<span className="text-accent">.</span></a>
+      <a href="#hero" className="font-display text-2xl font-semibold tracking-wide text-ink" onClick={playClickSound}>MT<span className="text-accent">.</span></a>
       <div className="hidden items-center gap-6 md:flex">
         {(['about', 'showcase', 'experience', 'education', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="text-xs font-semibold tracking-wide text-muted transition-colors hover:text-accent">{copy.nav[item]}</a>)}
       </div>
