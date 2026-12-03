@@ -17,8 +17,8 @@ export default function Footer() {
       <div><p className="font-display text-xl font-semibold text-ink">Mariam Tchelidze</p><p className="mt-1 text-xs">CRM Specialist · Tbilisi, Georgia</p></div>
       <button onClick={copyEmail} className="inline-flex items-center gap-2 self-start transition-colors hover:text-accent sm:self-auto" aria-label="Copy email address"><Mail size={16} /><span>{email}</span>{copied ? <Check size={15} className="text-accent" /> : <Copy size={14} />}</button>
       <div className="flex items-center gap-4">
-        <a className="icon-button" href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" onClick={playClickSound}><Linkedin size={17} /></a>
-        <a className="icon-button" href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram" onClick={playClickSound}><Instagram size={17} /></a>
+        <a className="icon-button" href="https://www.linkedin.com/in/mariam-tchelidze/" target="_blank" rel="noreferrer" aria-label="LinkedIn" onClick={playClickSound}><Linkedin size={17} /></a>
+        <a className="icon-button" href="https://www.instagram.com/_anorfaer_/" target="_blank" rel="noreferrer" aria-label="Instagram" onClick={playClickSound}><Instagram size={17} /></a>
       </div>
     </div>
   </footer>

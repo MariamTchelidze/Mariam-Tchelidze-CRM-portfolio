@@ -6,7 +6,21 @@ export const translations = {
     nav: { about: 'About', showcase: 'Showcase', experience: 'Experience', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
     hero: { eyebrow: 'CRM SPECIALIST · TBILISI, GEORGIA', title: 'Building relationships,\none thoughtful moment at a time.', description: 'I help brands turn customer understanding into meaningful experiences and lasting loyalty.', cta: 'Explore my work', contact: 'Let’s connect', note: 'Thoughtful strategy. Human connection.' },
     showcase: { label: 'SELECTED WORK', title: 'A little of what I do', description: 'A collection of ideas and outcomes shaped around people, insight, and intentional growth.', items: [{ number: '01', title: 'Customer journeys', text: 'Mapping the moments that make every interaction feel considered.' }, { number: '02', title: 'Loyalty experiences', text: 'Creating reasons for customers to return, engage, and feel valued.' }, { number: '03', title: 'Lifecycle campaigns', text: 'Relevant communication that reaches people at the right moment.' }] },
-    experience: { label: 'THE PATH SO FAR', title: 'Experience with intention', description: 'A people-first approach across strategy, campaigns, and customer relationship management.', items: [{ role: 'CRM Specialist', company: 'Customer-led teams', period: 'Present', text: 'Building thoughtful customer experiences through segmentation, lifecycle communication, and insight.' }, { role: 'Marketing & Communications', company: 'Creative teams', period: 'Previous', text: 'Bringing brand voice, audience needs, and measurable goals together.' }] },
+    experience: {
+      label: 'EXPERIENCE', title: 'Where strategy meets execution', description: 'Building customer relationships through thoughtful campaigns, useful technology, and careful craft.',
+      items: [
+        { id: 'smart-software', role: 'Online Marketer / CRM Specialist', company: 'LTD. SMART SOFTWARE', period: 'Jul 2020 – Present', location: 'Tbilisi, Georgia', bullets: [
+          'Execute email campaigns in Brevo and build automated player journeys in Symplify across two online casino brands, reaching 20,000+ combined active contacts.',
+          'Manage promotional pages, bonus templates, banners, sliders, game placements, and URL routing across WordPress and custom internal CMS platforms.',
+          'Design, code, test, and troubleshoot responsive HTML email templates and visual assets using HTML, CSS, JavaScript, and Figma.',
+        ] },
+        { id: 'acended', role: 'Front-End Developer & Template Specialist', company: 'ACENDED', period: 'Nov 2021 – Aug 2022', location: 'Tbilisi, Georgia', bullets: [
+          'Developed responsive web layouts and custom HTML email templates, tested across devices and email clients.',
+          'Refactored legacy front-end code in HTML, CSS, and JavaScript to improve loading speed and visual consistency.',
+          'Supported teammates with front-end code reviews and quality assurance (QA) checks.',
+        ] },
+      ],
+    },
     skills: { label: 'WHAT I BRING', title: 'A balance of heart & insight', items: ['CRM strategy', 'Customer journeys', 'Lifecycle marketing', 'Segmentation', 'Campaign planning', 'Customer retention', 'Audience insights', 'Cross-team collaboration'] },
     contact: { label: 'A GOOD PLACE TO START', title: 'Let’s make something meaningful.', description: 'Have a project in mind, or simply want to say hello? I’d love to hear from you.', cta: 'Say hello' },
   },
@@ -14,7 +28,21 @@ export const translations = {
     nav: { about: 'ჩემ შესახებ', showcase: 'ნამუშევრები', experience: 'გამოცდილება', skills: 'უნარები', contact: 'კონტაქტი', soundOn: 'ხმის გამორთვა', soundOff: 'ხმის ჩართვა' },
     hero: { eyebrow: 'CRM სპეციალისტი · თბილისი, საქართველო', title: 'ურთიერთობები,\nერთი გააზრებული მომენტი ერთ ჯერზე.', description: 'ვეხმარები ბრენდებს, მომხმარებლის უკეთ გაგება მნიშვნელოვან გამოცდილებად და ხანგრძლივ ერთგულებად აქციონ.', cta: 'ჩემი ნამუშევრები', contact: 'დავუკავშირდეთ', note: 'გააზრებული სტრატეგია. ადამიანური კავშირი.' },
     showcase: { label: 'რჩეული ნამუშევრები', title: 'რას ვაკეთებ', description: 'იდეები და შედეგები, რომლებიც ადამიანებზე, ხედვასა და გააზრებულ ზრდაზეა დაფუძნებული.', items: [{ number: '01', title: 'მომხმარებლის გზა', text: 'ის მომენტების დაგეგმვა, რომლებიც ურთიერთობას გააზრებულს ხდის.' }, { number: '02', title: 'ლოიალობის გამოცდილება', text: 'მომხმარებლის დაბრუნებისა და დაფასებულად შეგრძნებისთვის მიზეზების შექმნა.' }, { number: '03', title: 'მომხმარებლის ციკლის კამპანიები', text: 'მნიშვნელოვანი კომუნიკაცია საჭირო დროს.' }] },
-    experience: { label: 'ჩემი გზა', title: 'გააზრებული გამოცდილება', description: 'ადამიანებზე ორიენტირებული მიდგომა სტრატეგიაში, კამპანიებსა და მომხმარებელთან ურთიერთობაში.', items: [{ role: 'CRM სპეციალისტი', company: 'მომხმარებელზე ორიენტირებული გუნდები', period: 'ახლანდელი', text: 'მომხმარებლის გააზრებული გამოცდილების შექმნა სეგმენტაციის, კომუნიკაციისა და ანალიტიკის მეშვეობით.' }, { role: 'მარკეტინგი და კომუნიკაცია', company: 'შემოქმედებითი გუნდები', period: 'წარსული', text: 'ბრენდის ხმის, აუდიტორიის საჭიროებებისა და გაზომვადი მიზნების დაკავშირება.' }] },
+    experience: {
+      label: 'გამოცდილება', title: 'სტრატეგია და განხორციელება', description: 'მომხმარებელთან ურთიერთობების შექმნა გააზრებული კამპანიებით, სასარგებლო ტექნოლოგიებითა და ყურადღებიანი მიდგომით.',
+      items: [
+        { id: 'smart-software', role: 'ონლაინ მარკეტერი / CRM სპეციალისტი', company: 'შპს SMART SOFTWARE', period: 'ივლისი 2020 – დღემდე', location: 'თბილისი, საქართველო', bullets: [
+          'ვგეგმავ და ვუშვებ ელფოსტის კამპანიებს Brevo-ში, ხოლო Symplify-ში ვქმნი მოთამაშეთა ავტომატიზებულ გზებს ორი ონლაინ კაზინოს ბრენდისთვის — ჯამში 20,000-ზე მეტი აქტიური კონტაქტისთვის.',
+          'ვმართავ სარეკლამო გვერდებს, ბონუსის შაბლონებს, ბანერებს, სლაიდერებს, თამაშების განთავსებასა და URL მისამართების გადამისამართებას WordPress-სა და შიდა CMS პლატფორმებზე.',
+          'HTML, CSS, JavaScript-სა და Figma-ს გამოყენებით ვქმნი, ვტესტავ და ვასწორებ სხვადასხვა ეკრანზე მორგებულ HTML ელფოსტის შაბლონებსა და ვიზუალურ მასალებს.',
+        ] },
+        { id: 'acended', role: 'Front-End დეველოპერი და შაბლონების სპეციალისტი', company: 'ACENDED', period: 'ნოემბერი 2021 – აგვისტო 2022', location: 'თბილისი, საქართველო', bullets: [
+          'ვქმნიდი სხვადასხვა ეკრანზე მორგებულ ვებგვერდის განლაგებებსა და HTML ელფოსტის შაბლონებს და ვამოწმებდი მათ მოწყობილობებსა და ელფოსტის პროგრამებში.',
+          'HTML, CSS და JavaScript-ის ძველ კოდს ვაახლებდი გვერდების ჩატვირთვის სისწრაფისა და ვიზუალური თანმიმდევრულობის გასაუმჯობესებლად.',
+          'ვეხმარებოდი გუნდს front-end კოდის განხილვასა და ხარისხის უზრუნველყოფის (QA) შემოწმებებში.',
+        ] },
+      ],
+    },
     skills: { label: 'ჩემი ძლიერი მხარეები', title: 'ინტუიციისა და ანალიტიკის ბალანსი', items: ['CRM სტრატეგია', 'მომხმარებლის გზა', 'მომხმარებლის ციკლის მარკეტინგი', 'სეგმენტაცია', 'კამპანიების დაგეგმვა', 'მომხმარებლის შენარჩუნება', 'აუდიტორიის ანალიტიკა', 'გუნდებთან თანამშრომლობა'] },
     contact: { label: 'დასაწყისისთვის', title: 'შევქმნათ რაიმე მნიშვნელოვანი.', description: 'გაქვთ იდეა ან უბრალოდ მოკითხვა გინდათ? სიამოვნებით მოგისმენთ.', cta: 'მომწერეთ' },
   },
@@ -24,7 +52,7 @@ type TranslationCopy = {
   nav: Record<'about' | 'showcase' | 'experience' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
   hero: { eyebrow: string; title: string; description: string; cta: string; contact: string; note: string }
   showcase: { label: string; title: string; description: string; items: { number: string; title: string; text: string }[] }
-  experience: { label: string; title: string; description: string; items: { role: string; company: string; period: string; text: string }[] }
+  experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   skills: { label: string; title: string; items: string[] }
   contact: { label: string; title: string; description: string; cta: string }
 }

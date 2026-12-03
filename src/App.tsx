@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react'
 import Footer from './components/Footer'
+import ExperienceSection from './components/ExperienceSection'
 import Navbar from './components/Navbar'
 import { useAppContext } from './context/AppContext'
 import { translations } from './data/translations'
@@ -44,14 +45,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="experience" className="bg-surface/60">
-        <div className="section-wrap">
-          <div className="section-heading"><p className="eyebrow">{copy.experience.label}</p><h2>{copy.experience.title}</h2><p>{copy.experience.description}</p></div>
-          <div className="mx-auto max-w-3xl">
-            {copy.experience.items.map((item) => <article key={item.role} className="timeline-item"><div className="timeline-dot" /><div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between"><div><h3>{item.role}</h3><p className="mt-1 text-sm font-medium text-accent">{item.company}</p></div><span className="mt-1 text-xs font-semibold uppercase tracking-widest text-muted">{item.period}</span></div><p className="mt-4 max-w-2xl text-sm leading-7 text-muted">{item.text}</p></article>)}
-          </div>
-        </div>
-      </section>
+      <ExperienceSection />
 
       <section id="skills" className="section-wrap">
         <div className="section-heading"><p className="eyebrow">{copy.skills.label}</p><h2>{copy.skills.title}</h2></div>
