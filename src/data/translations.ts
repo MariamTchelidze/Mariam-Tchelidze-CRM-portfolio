@@ -31,18 +31,21 @@ export const translations = {
         { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: "Bachelor's Degree in Economics (B.A.)", topics: ['Microeconomics', 'Quantitative analysis', 'Statistics', 'Business data evaluation'] },
       ],
     },
+    // Keep category details beside each bilingual skill list for easy review.
     skills: {
       label: 'MY TOOLKIT', title: 'Skills with a customer-first focus', description: 'A practical mix of CRM delivery, technical fluency, and thoughtful collaboration.',
+      toggleOpen: 'Show details', toggleClose: 'Hide details',
       crm: {
         title: 'CRM Skills', handsOnTitle: 'Hands-on', upskillingTitle: 'Upskilling',
         handsOn: ['Brevo Campaign Execution', 'Symplify Player Journeys', 'Responsive Email Production', 'WordPress & Custom CMS', 'Promo & Bonus Pages', 'Multi-Brand Operations (20k+ Contacts)', 'Email QA & Deliverability Checks'],
         upskilling: ['CRM Strategy & Lifecycle Flows', 'Retention & Reactivation Logic', 'KPI & Campaign Analytics', 'Smartico (Theoretical)', 'Customer.io (Learning)'],
+        details: { title: 'Daily delivery and active learning', body: 'My hands-on work covers Brevo campaigns, Symplify player journeys, responsive emails, and promotional and bonus pages in WordPress and custom CMS platforms across 20k+ contacts. Alongside daily execution, I am actively building my knowledge of CRM strategy, retention and reactivation logic, KPIs, Smartico, and Customer.io.' },
       },
       tech: {
         title: 'Tech Skills', items: ['HTML5', 'CSS3 & SCSS', 'JavaScript', 'React & TypeScript', 'Figma', 'WordPress / CMS', 'AI Workflows (Claude / Gemini / Codex)'],
-        workflowBrief: { title: 'How Tech Skills Improve My CRM Workflow', body: 'Understanding HTML/CSS, layout structure, and design tools lets me spot template and promo page issues early, make quick visual fixes without waiting on every ticket, and collaborate smoothly with developers and designers. My core focus remains CRM execution and growth rather than full-time software engineering.' },
+        details: { title: 'How Tech Skills Improve My CRM Workflow', body: 'Understanding HTML/CSS, Figma, CMS tools, and AI workflows helps me catch template issues during QA, make small visual fixes quickly, and hand work off smoothly across teams. My main focus remains CRM execution and growth.' },
       },
-      soft: { title: 'Soft Skills', items: ['Attention to Detail & QA', 'Cross-Team Collaboration', 'Adaptability & Self-Learning', 'Clear Player Communication'] },
+      soft: { title: 'Soft Skills', items: ['Attention to Detail & QA', 'Cross-Team Collaboration', 'Adaptability & Self-Learning', 'Clear Player Communication'], details: { title: 'How I work with people', body: 'I bring care to detail-oriented QA, coordinate smoothly with teammates, and keep learning independently as tools and needs change. I also aim for clear, considerate communication with players.' } },
     },
     contact: { label: 'A GOOD PLACE TO START', title: 'Let’s make something meaningful.', description: 'Have a project in mind, or simply want to say hello? I’d love to hear from you.', cta: 'Say hello' },
   },
@@ -75,18 +78,21 @@ export const translations = {
         { id: 'tsu-economics', institution: 'Ivane Javakhishvili Tbilisi State University (TSU)', period: '2015–2022', qualification: 'ბაკალავრის ხარისხი ეკონომიკაში', topics: ['მიკროეკონომიკა', 'რაოდენობრივი ანალიზი', 'სტატისტიკა', 'ბიზნეს მონაცემების შეფასება'] },
       ],
     },
+    // Georgian skill details mirror the English CRM, tech, and soft-skill groups.
     skills: {
       label: 'ჩემი უნარები', title: 'უნარები მომხმარებელზე ორიენტირებული მიდგომით', description: 'CRM ოპერაციების, ტექნიკური ცოდნისა და გააზრებული თანამშრომლობის პრაქტიკული კომბინაცია.',
+      toggleOpen: 'დეტალების ჩვენება', toggleClose: 'დამალვა',
       crm: {
         title: 'CRM უნარები', handsOnTitle: 'პრაქტიკული გამოცდილება', upskillingTitle: 'სწავლის პროცესში',
         handsOn: ['Brevo-ში კამპანიების გაშვება', 'Symplify-ის მოთამაშის ჯერნები', 'რესპონსიული იმეილების აწყობა', 'WordPress & Custom CMS', 'პრომო და ბონუს გვერდები', 'მულტი-ბრენდ ოპერაციები (20k+ კონტაქტი)', 'იმეილ QA და დევერლიბილითი'],
         upskilling: ['CRM სტრატეგია და ლაიფსაიქლი', 'რეთენშენის და რეაქტივაციის ლოგიკა', 'KPI და კამპანიების ანალიტიკა', 'Smartico (თეორიული)', 'Customer.io (შესწავლაში)'],
+        details: { title: 'ყოველდღიური სამუშაო და აქტიური სწავლა', body: 'ჩემი პრაქტიკული სამუშაო მოიცავს Brevo კამპანიებს, Symplify-ში მოთამაშეთა გზებს, რესპონსიულ იმეილებს და WordPress-სა თუ შიდა CMS პლატფორმებზე პრომო და ბონუს გვერდებს 20k-ზე მეტი კონტაქტისთვის. ყოველდღიური სამუშაოს პარალელურად აქტიურად ვსწავლობ CRM სტრატეგიას, რეთენშენისა და რეაქტივაციის ლოგიკას, KPI-ებს, Smartico-სა და Customer.io-ს.' },
       },
       tech: {
         title: 'ტექნიკური უნარები', items: ['HTML5', 'CSS3 & SCSS', 'JavaScript', 'React & TypeScript', 'Figma', 'WordPress / CMS', 'AI ვორქფლოუები (Claude / Gemini / Codex)'],
-        workflowBrief: { title: 'როგორ აუმჯობესებს ტექნიკური უნარები ჩემს CRM პროცესს', body: 'HTML/CSS-ის, სტრუქტურისა და დიზაინ-ხელსაწყოების ცოდნა მეხმარება შაბლონებისა და პრომო გვერდების ხარვეზები დროულად შევამჩნიო, მცირე ვიზუალური შესწორებები სწრაფად გავაკეთო და დეველოპერებთან თუ დიზაინერებთან მარტივად ვითანამშრომლო. ჩემი მთავარი მიმართულება CRM ოპერაციები და განვითარებაა, და არა სრულ განაკვეთზე პროგრამირება.' },
+        details: { title: 'როგორ აუმჯობესებს ტექნიკური უნარები ჩემს CRM პროცესს', body: 'HTML/CSS-ის, Figma-ს, CMS-ისა და AI ხელსაწყოების ცოდნა მეხმარება შაბლონების QA პროცესში ხარვეზები დროულად შევამჩნიო, მცირე ვიზუალური შესწორებები სწრაფად გავაკეთო და გუნდებს შორის სამუშაო მარტივად გადავაბარო. ჩემი მთავარი მიმართულება CRM ოპერაციები და განვითარებაა.' },
       },
-      soft: { title: 'პიროვნული უნარები', items: ['დეტალებზე ორიენტაცია და QA', 'გუნდური თანამშრომლობა', 'ადაპტაცია და თვითსწავლება', 'მკაფიო კომუნიკაცია'] },
+      soft: { title: 'პიროვნული უნარები', items: ['დეტალებზე ორიენტაცია და QA', 'გუნდური თანამშრომლობა', 'ადაპტაცია და თვითსწავლება', 'მკაფიო კომუნიკაცია'], details: { title: 'თანამშრომლობის მიდგომა', body: 'ყურადღებით ვამოწმებ დეტალებს და QA-ს, მარტივად ვთანამშრომლობ გუნდთან და საჭიროებებისა და ხელსაწყოების ცვლილებას დამოუკიდებელი სწავლით ვერგები. მოთამაშეებთან კომუნიკაციისას მკაფიო და ყურადღებიანი მიდგომა მაქვს.' } },
     },
     contact: { label: 'დასაწყისისთვის', title: 'შევქმნათ რაიმე მნიშვნელოვანი.', description: 'გაქვთ იდეა ან უბრალოდ მოკითხვა გინდათ? სიამოვნებით მოგისმენთ.', cta: 'მომწერეთ' },
   },
@@ -99,10 +105,10 @@ type TranslationCopy = {
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   education: { label: string; title: string; description: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
   skills: {
-    label: string; title: string; description: string
-    crm: { title: string; handsOnTitle: string; upskillingTitle: string; handsOn: string[]; upskilling: string[] }
-    tech: { title: string; items: string[]; workflowBrief: { title: string; body: string } }
-    soft: { title: string; items: string[] }
+    label: string; title: string; description: string; toggleOpen: string; toggleClose: string
+    crm: { title: string; handsOnTitle: string; upskillingTitle: string; handsOn: string[]; upskilling: string[]; details: { title: string; body: string } }
+    tech: { title: string; items: string[]; details: { title: string; body: string } }
+    soft: { title: string; items: string[]; details: { title: string; body: string } }
   }
   contact: { label: string; title: string; description: string; cta: string }
 }
