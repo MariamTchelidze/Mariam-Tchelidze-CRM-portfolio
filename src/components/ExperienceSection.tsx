@@ -7,8 +7,8 @@ import { translations } from '../data/translations'
 export default function ExperienceSection() {
   const { playClickSound } = useAppContext()
   const copy = translations.experience
-  // Keep the current role open initially and let visitors expand one card at a time.
-  const [expandedId, setExpandedId] = useState<string | null>('smart-software')
+  // Start with every role collapsed; visitors open details explicitly.
+  const [expandedId, setExpandedId] = useState<string | null>(null)
 
   const toggleExperience = (id: string) => {
     // Expanding or collapsing a role uses the shared opt-in click sound.
@@ -49,13 +49,17 @@ export default function ExperienceSection() {
               </span>
               <ChevronDown size={20} className={`mt-1 shrink-0 text-accent transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
             </button>
-            <div id={detailsId} hidden={!isExpanded} className="border-t border-ink/10 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
-              <ul className="space-y-3 pl-1">
-                {item.bullets.map((bullet) => <li key={bullet} className="flex gap-3 text-sm leading-7 text-muted sm:text-base">
-                  <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                  <span>{bullet}</span>
-                </li>)}
-              </ul>
+            <div id={detailsId} aria-hidden={!isExpanded} className={`grid transition-[grid-template-rows] duration-300 ease-out ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+              <div className="min-h-0 overflow-hidden">
+                <div className="border-t border-ink/10 px-5 pb-6 pt-5 sm:px-7 sm:pb-7">
+                  <ul className="space-y-3 pl-1">
+                    {item.bullets.map((bullet) => <li key={bullet} className="flex gap-3 text-sm leading-7 text-muted sm:text-base">
+                      <span className="mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                      <span>{bullet}</span>
+                    </li>)}
+                  </ul>
+                </div>
+              </div>
             </div>
           </article>
         })}
