@@ -34,7 +34,7 @@ export const translations = {
     // Keep category details beside each bilingual skill list for easy review.
     skills: {
       label: 'MY TOOLKIT', title: 'Skills with a customer-first focus', description: 'A practical mix of CRM delivery, technical fluency, and thoughtful collaboration.',
-      toggleOpen: 'Show details', toggleClose: 'Hide details',
+      showMore: 'Show more', showLess: 'Show less',
       crm: {
         title: 'CRM Skills', handsOnTitle: 'Hands-on', upskillingTitle: 'Upskilling',
         handsOn: ['Brevo Campaign Execution', 'Symplify Player Journeys', 'Responsive Email Production', 'WordPress & Custom CMS', 'Promo & Bonus Pages', 'Multi-Brand Operations (20k+ Contacts)', 'Email QA & Deliverability Checks'],
@@ -81,7 +81,7 @@ export const translations = {
     // Georgian skill details mirror the English CRM, tech, and soft-skill groups.
     skills: {
       label: 'ჩემი უნარები', title: 'უნარები მომხმარებელზე ორიენტირებული მიდგომით', description: 'CRM ოპერაციების, ტექნიკური ცოდნისა და გააზრებული თანამშრომლობის პრაქტიკული კომბინაცია.',
-      toggleOpen: 'დეტალების ჩვენება', toggleClose: 'დამალვა',
+      showMore: 'მეტის ნახვა', showLess: 'ნაკლების ნახვა',
       crm: {
         title: 'CRM უნარები', handsOnTitle: 'პრაქტიკული გამოცდილება', upskillingTitle: 'სწავლის პროცესში',
         handsOn: ['Brevo-ში კამპანიების გაშვება', 'Symplify-ის მოთამაშის ჯერნები', 'რესპონსიული იმეილების აწყობა', 'WordPress & Custom CMS', 'პრომო და ბონუს გვერდები', 'მულტი-ბრენდ ოპერაციები (20k+ კონტაქტი)', 'იმეილ QA და დევერლიბილითი'],
@@ -105,7 +105,7 @@ type TranslationCopy = {
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   education: { label: string; title: string; description: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
   skills: {
-    label: string; title: string; description: string; toggleOpen: string; toggleClose: string
+    label: string; title: string; description: string; showMore: string; showLess: string
     crm: { title: string; handsOnTitle: string; upskillingTitle: string; handsOn: string[]; upskilling: string[]; details: { title: string; body: string } }
     tech: { title: string; items: string[]; details: { title: string; body: string } }
     soft: { title: string; items: string[]; details: { title: string; body: string } }
