@@ -2,7 +2,7 @@ export type ShowcaseProjectId = 'welcome-journey' | 'email-system' | 'promo-page
 
 type TranslationCopy = {
   nav: Record<'about' | 'showcase' | 'experience' | 'education' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
-  hero: { eyebrow: string; title: string; description: string; cta: string; contact: string; note: string }
+  hero: { eyebrow: string; title: string; subheadline: string; description: string; cta: string; contact: string; note: string }
   showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string; tools: string[] }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
   education: { label: string; title: string; description: string; focusAreas: string; items: { id: string; institution: string; period: string; qualification: string; topics: string[] }[] }
@@ -18,7 +18,14 @@ type TranslationCopy = {
 // Keep all interface copy in one English-only typed dictionary.
 export const translations = {
   nav: { about: 'About', showcase: 'Showcase', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
-  hero: { eyebrow: 'CRM SPECIALIST · TBILISI, GEORGIA', title: 'Building relationships,\none thoughtful moment at a time.', description: 'I help brands turn customer understanding into meaningful experiences and lasting loyalty.', cta: 'Explore my work', contact: 'Let’s connect', note: 'Thoughtful strategy. Human connection.' },
+  hero: {
+    eyebrow: 'iGAMING CRM SPECIALIST · INTERNATIONAL TEAMS',
+    title: 'Player lifecycle campaigns,\nbuilt to move fast.',
+    subheadline: 'iGaming CRM execution for international, English-speaking teams.',
+    description: 'I run Brevo campaigns and automated Symplify journeys across two casino brands and 20,000+ active contacts. Responsive HTML/CSS emails and WordPress or custom CMS promo pages, supported by Figma handoffs and QA, keep day-to-day CRM delivery moving.',
+    cta: 'View selected work', contact: 'Contact me',
+    note: 'Growing in retention and reactivation logic, CRM KPIs (retention, churn, conversion, NGR/GGR), and lifecycle tooling.',
+  },
   showcase: {
     label: 'SELECTED WORK', title: 'CRM in practice', description: 'Practical CRM and iGaming projects shaped by customer journeys, campaign craft, and clear operations.',
     seeMore: 'See more', close: 'Close case study', caseStudy: 'CASE STUDY', whatIDid: 'What I did', tools: 'Tools',

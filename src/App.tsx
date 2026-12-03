@@ -11,32 +11,52 @@ import { translations } from './data/translations'
 export default function App() {
   const { playClickSound } = useAppContext()
   const copy = translations
+  // Give both hero actions the shared opt-in sound feedback.
+  const handleHeroActionClick = () => playClickSound()
 
   // The root permanently opts into the woodland dark theme and palette tokens.
   return <div className="dark min-h-screen bg-canvas text-ink">
     <Navbar />
     <main>
+      {/* Lead with iGaming CRM execution, then support it with practical delivery details. */}
       <section id="about" className="hero-grid relative overflow-hidden">
-        <div className="mx-auto grid min-h-[76vh] max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.2fr_.8fr] lg:py-28">
+        <div className="mx-auto grid min-h-[76vh] max-w-7xl items-center gap-10 px-5 py-16 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.2fr_.8fr] lg:py-28">
           <div className="relative z-10 max-w-3xl">
             <p className="mb-6 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.24em] text-accent"><Sparkles size={14} />{copy.hero.eyebrow}</p>
             <h1 className="whitespace-pre-line font-display text-5xl font-medium leading-[.98] tracking-tight text-ink sm:text-7xl lg:text-8xl">{copy.hero.title}</h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-muted sm:text-lg">{copy.hero.description}</p>
+            <p className="mt-5 max-w-2xl font-display text-xl font-medium leading-snug text-accent sm:mt-6 sm:text-2xl">{copy.hero.subheadline}</p>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:mt-5 sm:text-base sm:leading-8">{copy.hero.description}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#showcase" onClick={playClickSound} className="button-primary">{copy.hero.cta}<ArrowDownRight size={16} /></a>
-              <a href="#contact" onClick={playClickSound} className="button-secondary">{copy.hero.contact}<ArrowUpRight size={15} /></a>
+              <a href="#showcase" onClick={handleHeroActionClick} className="button-primary">{copy.hero.cta}<ArrowDownRight size={16} /></a>
+              <a href="#contact" onClick={handleHeroActionClick} className="button-secondary">{copy.hero.contact}<ArrowUpRight size={15} /></a>
             </div>
-            <p className="mt-10 text-xs font-medium tracking-wide text-muted">{copy.hero.note}</p>
+            <p className="mt-7 max-w-2xl border-l-2 border-gold/60 pl-4 text-xs leading-6 text-muted sm:mt-8 sm:text-sm">{copy.hero.note}</p>
           </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-md">
-            <div className="absolute inset-4 rotate-3 rounded-[48%_48%_8px_8px] bg-accent/15" />
-            <div className="absolute inset-0 overflow-hidden rounded-[48%_48%_8px_8px] border border-accent/20 bg-gradient-to-br from-surface via-canvas to-gold/20">
-              <div className="absolute inset-x-8 bottom-0 h-[72%] rounded-t-[48%] bg-gradient-to-b from-accent/25 to-accent/5" />
-              <div className="absolute left-1/2 top-[22%] h-28 w-28 -translate-x-1/2 rounded-full bg-gold/45 blur-[1px]" />
-              <div className="absolute inset-x-0 bottom-[18%] text-center font-display text-6xl text-accent/80">M.</div>
-              <div className="absolute bottom-8 left-0 right-0 text-center text-[10px] font-semibold uppercase tracking-[.25em] text-muted">Curiosity · Care · Clarity</div>
+          <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-sm lg:max-w-md">
+            <div className="absolute inset-3 rotate-2 rounded-3xl bg-accent/10" />
+            <div className="absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-accent/20 bg-surface p-5 shadow-2xl sm:p-7">
+              <div className="flex items-center justify-between border-b border-ink/10 pb-4">
+                <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_var(--color-accent)]" /><span className="text-[10px] font-bold uppercase tracking-[.2em] text-muted">CRM / LIFECYCLE</span></div>
+                <Sparkles size={15} className="text-gold" />
+              </div>
+              <div className="mt-5 flex items-end justify-between gap-3">
+                <div><p className="text-[10px] font-semibold uppercase tracking-[.18em] text-muted">ACTIVE CONTACTS</p><p className="mt-1 font-display text-5xl font-semibold tracking-tight text-ink sm:text-6xl">20,000<span className="text-accent">+</span></p></div>
+                <span className="mb-1 rounded-full border border-accent/25 bg-accent/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-wider text-accent">2 BRANDS</span>
+              </div>
+              <div className="mt-5 flex-1 rounded-2xl border border-ink/10 bg-canvas/80 p-4 sm:p-5">
+                <div className="flex items-center justify-between"><p className="text-xs font-semibold text-ink">PLAYER JOURNEY</p><span className="text-[9px] font-bold uppercase tracking-widest text-gold">AUTOMATED</span></div>
+                <div className="relative mt-5 grid grid-cols-3 gap-2">
+                  <div className="absolute left-[16%] right-[16%] top-3 h-px bg-accent/30" />
+                  {['REGISTER', 'ENGAGE', 'CONVERT'].map((step, index) => <div key={step} className="relative flex flex-col items-center gap-2 text-center"><span className={`flex h-6 w-6 items-center justify-center rounded-full border text-[9px] font-bold ${index === 2 ? 'border-gold/50 bg-gold/10 text-gold' : 'border-accent/40 bg-surface text-accent'}`}>{index + 1}</span><span className="text-[8px] font-semibold tracking-wide text-muted sm:text-[9px]">{step}</span></div>)}
+                </div>
+                <div className="mt-5 grid grid-cols-3 gap-2 border-t border-ink/10 pt-4 text-center">
+                  <div><p className="text-[9px] font-bold uppercase tracking-wide text-accent">BREVO</p><p className="mt-1 text-[8px] text-muted">Campaigns</p></div>
+                  <div><p className="text-[9px] font-bold uppercase tracking-wide text-accent">SYMPLIFY</p><p className="mt-1 text-[8px] text-muted">Journeys</p></div>
+                  <div><p className="text-[9px] font-bold uppercase tracking-wide text-gold">QA / FIGMA</p><p className="mt-1 text-[8px] text-muted">Fast delivery</p></div>
+                </div>
+              </div>
+              <p className="mt-4 text-center text-[9px] font-semibold uppercase tracking-[.22em] text-muted">Curiosity · Care · Clarity</p>
             </div>
-            <div className="absolute -right-3 top-12 rounded-full border border-ink/10 bg-canvas/90 px-4 py-2 text-xs text-muted shadow-sm">01 / 05</div>
           </div>
         </div>
         <a href="#showcase" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-muted md:block" aria-label="Scroll to selected work"><ArrowDownRight size={20} /></a>
