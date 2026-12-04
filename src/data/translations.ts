@@ -1,7 +1,7 @@
 export type ShowcaseProjectId = 'welcome-journey' | 'email-system' | 'promo-pages' | 'reactivation-flow'
 
 type TranslationCopy = {
-  nav: Record<'hero' | 'showcase' | 'experience' | 'education' | 'skills' | 'contact' | 'soundOn' | 'soundOff', string>
+  nav: Record<'hero' | 'showcase' | 'experience' | 'education' | 'skills' | 'beyondWork' | 'contact' | 'soundOn' | 'soundOff', string>
   hero: { eyebrow: string; title: string; subheadline: string; highlights: string[]; cta: string; contact: string }
   showcase: { label: string; title: string; description: string; seeMore: string; close: string; caseStudy: string; whatIDid: string; tools: string; projects: { id: ShowcaseProjectId; title: string; summary: string; whatIDid: string[]; tools: string[] }[] }
   experience: { label: string; title: string; description: string; items: { id: string; role: string; company: string; period: string; location: string; bullets: string[] }[] }
@@ -22,7 +22,7 @@ type TranslationCopy = {
 
 // Keep all interface copy in one English-only typed dictionary.
 export const translations = {
-  nav: { hero: 'Home', showcase: 'Showcase', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
+  nav: { hero: 'Home', showcase: 'Showcase', experience: 'Experience', education: 'Education', skills: 'Skills', beyondWork: 'Beyond Work', contact: 'Contact', soundOn: 'Turn sound off', soundOff: 'Turn sound on' },
   hero: {
     eyebrow: 'iGaming CRM & Lifecycle Execution Specialist',
     title: 'Lifecycle campaigns, player journeys & fast CRM execution.',

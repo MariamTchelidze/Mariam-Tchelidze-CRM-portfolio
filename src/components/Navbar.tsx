@@ -12,14 +12,14 @@ export default function Navbar() {
     <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8" aria-label="Main navigation">
       <a href="#hero" className="font-display text-2xl font-semibold tracking-wide text-ink" onClick={playClickSound}>MT<span className="text-accent">.</span></a>
       <div className="hidden items-center gap-6 md:flex">
-        {(['hero', 'showcase', 'experience', 'education', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="text-xs font-semibold tracking-wide text-muted transition-colors hover:text-accent">{copy.nav[item]}</a>)}
+        {(['hero', 'showcase', 'experience', 'education', 'skills', 'beyond-work', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="text-xs font-semibold tracking-wide text-muted transition-colors hover:text-accent">{item === 'beyond-work' ? copy.nav.beyondWork : copy.nav[item]}</a>)}
       </div>
       <div className="flex items-center gap-1 sm:gap-2">
         <button className="icon-button" onClick={toggleSound} aria-label={soundEnabled ? copy.nav.soundOn : copy.nav.soundOff} aria-pressed={soundEnabled}>{soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}</button>
       </div>
     </nav>
     <div className="flex gap-5 overflow-x-auto px-5 pb-3 md:hidden">
-      {(['hero', 'showcase', 'experience', 'education', 'skills', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="shrink-0 text-xs font-semibold text-muted">{copy.nav[item]}</a>)}
+      {(['hero', 'showcase', 'experience', 'education', 'skills', 'beyond-work', 'contact'] as const).map((item) => <a key={item} href={`#${item}`} onClick={playClickSound} className="shrink-0 text-xs font-semibold text-muted">{item === 'beyond-work' ? copy.nav.beyondWork : copy.nav[item]}</a>)}
     </div>
   </header>
 }

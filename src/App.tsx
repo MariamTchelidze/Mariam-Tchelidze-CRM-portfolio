@@ -1,5 +1,6 @@
 import Footer from './components/Footer'
 import ContactSection from './components/ContactSection'
+import BeyondWorkSection from './components/BeyondWorkSection'
 import EducationSection from './components/EducationSection'
 import ExperienceSection from './components/ExperienceSection'
 import HeroSection from './components/HeroSection'
@@ -20,6 +21,8 @@ export default function App() {
       <EducationSection />
 
       <SkillsSection />
+
+      <BeyondWorkSection />
 
       <ContactSection />
     </main>
