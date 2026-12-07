@@ -73,7 +73,7 @@
       <p>Curiosity keeps me moving. When I’m not building CRM journeys, I’m roller-skating through nature, making things, and finding small ways to reset. Follow the trail and visit a door.</p>
     </section>
     <div class="stage-toolbar"><p class="trail-help">A seven-door trail through small joys and creative resets.</p></div>
-    <div class="manual-hint" id="manual-hint" hidden>Skate with ← / → or horizontal scroll and drag along the road. Click any door to open its hobby card; click “Close &amp; keep skating” or press Esc to return.</div>
+    <div class="manual-hint" id="manual-hint" hidden>Skate with ← / → or horizontal scroll and drag along the road. Click any door to open its hobby card; click “Close &amp; keep skating” or use ↓ to return.</div>
     <div class="trail-scroll" id="trail-scroll" tabindex="0" aria-label="Horizontal seven-door trail">
       <div class="trail" id="trail" aria-label="Seven storybook doors along a winding meadow path">
         <img class="trail-background" id="trail-background" src="/assets/my-ninja-way.png" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
@@ -82,7 +82,7 @@
       </div>
     </div>
   </main>
-  <div class="global-controls"><button class="tour-toggle" id="tour-toggle" type="button" aria-pressed="true">Auto-Tour: ON</button><button class="music-toggle" id="music-toggle" type="button" aria-pressed="true">Music: On</button></div>
+  <div class="global-controls"><button class="tour-toggle" id="tour-toggle" type="button" aria-pressed="true">Auto-Tour: ON</button><button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">Music: Tap to Play</button></div>
   <div class="manual-keyboard" id="manual-keyboard" role="group" aria-label="Manual skating controls" hidden>
     <button class="manual-key" type="button" data-key-action="previous" aria-label="Previous door"><kbd>←</kbd><span>Previous</span></button>
     <button class="manual-key" type="button" data-key-action="open" aria-label="Open current door"><kbd>↑</kbd><span>Open</span></button>
@@ -150,10 +150,11 @@
     let manualTimer = 0
     let returnFrame = 0
     let returnSpinTimer = 0
-    let musicEnabled = true
+    let musicEnabled = false
     let musicAutoplayPending = true
     let musicOptedOut = false
     let musicRequest = 0
+    let musicGestureRetry = null
     const fallbackImages = new WeakMap()
     const imageCache = new Map()
     const roadImage = document.querySelector('#trail-background')
@@ -269,6 +270,7 @@
         : direction === 'backward' ? '/assets/lef-side-view.png' : idlePose
       skater.alt = direction === 'idle' ? `Mariam has arrived at door ${index + 1}` : 'Mariam roller-skating along the winding dirt road'
       if (direction !== 'idle') arrivalTimer = window.setTimeout(() => {
+        arrivalTimer = 0
         if (activeDoor === index) { skater.src = '/assets/Back-view.png'; skater.alt = `Mariam has arrived at door ${index + 1}` }
       }, 950)
       stops.querySelectorAll('.stop').forEach((button, buttonIndex) => {
@@ -340,7 +342,9 @@
 
     // Reveal one story in a fixed overlay so opening it does not shift the road or other stops.
     function openStory(index) {
+      // Populate every target-door field before exposing or activating the modal.
       const door = doors[index]
+      activeDoor = index
       if (overlay.hidden) previousFocus = stops.querySelector(`[data-door="${index}"]`)
       revealDoor(index)
       skater.classList.remove('door-opening')
@@ -402,24 +406,24 @@
 
     // Close the scene, travel along the path, and reopen the neighboring stop on arrival.
     function navigateStory(index) {
+      if (index < 0 || index >= doors.length) return
       const automatic = autoTourEnabled
       window.clearTimeout(autoTimer)
       autoTimer = 0
       window.clearTimeout(manualTimer)
       window.clearTimeout(closeTimer)
-      // Keep the modal and road mounted while the skater travels to the next door.
-      overlay.hidden = false
-      overlay.classList.add('is-visible')
-      overlay.setAttribute('aria-hidden','false')
-      document.body.classList.add('modal-open')
-      setPageInert(true)
-      swapDoorArt(activeDoor, false)
-      revealDoor(index)
-      moveSkater(index, index > activeDoor ? 'forward' : 'backward')
-      manualTimer = window.setTimeout(() => beginDoorOpening(index, () => {
-        openStory(index)
-        if (automatic && autoTourEnabled) scheduleAutoAdvance(index, 1500)
-      }), 950)
+      const depart = () => {
+        swapDoorArt(activeDoor, false)
+        revealDoor(index)
+        moveSkater(index, index > activeDoor ? 'forward' : 'backward')
+        manualTimer = window.setTimeout(() => beginDoorOpening(index, () => {
+          openStory(index)
+          if (automatic && autoTourEnabled) scheduleAutoAdvance(index, 1500)
+        }), 950)
+      }
+      // Fade the old story away before travel; openStory fills the new story before showing it.
+      if (!overlay.hidden) closeStory(depart)
+      else depart()
     }
 
     // Keep both tour controls synchronized with the active automatic or manual mode.
@@ -564,7 +568,6 @@
     // Begin at the trailhead so the first approach to Door 01 is visibly animated.
     function startAutoTour(initial = false) {
       if (tourFinished) return
-      void startAmbientMusic()
       autoTourEnabled = true
       syncTourButtons()
       autoPhase = initial ? 'intro' : 'travel'
@@ -601,48 +604,78 @@
     }
 
     function syncMusicButton() {
-      musicEnabled = !musicOptedOut && (!ambientAudio.paused || musicAutoplayPending)
-      musicToggle.textContent = musicEnabled ? 'Music: On' : 'Music: Off'
+      musicEnabled = !ambientAudio.paused && !ambientAudio.muted
+      musicToggle.textContent = musicEnabled ? 'Music: On' : musicAutoplayPending && !musicOptedOut ? 'Music: Tap to Play' : 'Music: Off'
       musicToggle.setAttribute('aria-pressed', String(musicEnabled))
     }
 
-    // Attempt autoplay and remember a blocked attempt for the next user gesture.
+    // Attempt autoplay immediately and arm one-shot gesture retries only if it is blocked.
     async function startAmbientMusic() {
       if (musicOptedOut) return
       const request = ++musicRequest
       musicAutoplayPending = true
       syncMusicButton()
+      ambientAudio.loop = true
       ambientAudio.volume = .5
       ambientAudio.muted = false
+      if (ambientAudio.ended) ambientAudio.currentTime = 0
+      let blocked = false
       try {
         await ambientAudio.play()
         if (request === musicRequest && !musicOptedOut) musicAutoplayPending = false
       } catch {
-        if (request === musicRequest && !musicOptedOut) musicAutoplayPending = true
+        if (request === musicRequest && !musicOptedOut) { musicAutoplayPending = true; blocked = true }
       }
+      if (musicOptedOut) ambientAudio.pause()
       syncMusicButton()
+      if (blocked && request === musicRequest) armMusicGestureRetry()
+    }
+
+    // Retry blocked autoplay once on the first page pointer or keyboard interaction.
+    function armMusicGestureRetry() {
+      if (musicGestureRetry || musicOptedOut) return
+      musicGestureRetry = (event) => {
+        window.removeEventListener('pointerdown', musicGestureRetry, true)
+        window.removeEventListener('keydown', musicGestureRetry, true)
+        musicGestureRetry = null
+        const musicButtonPointer = event.type === 'pointerdown' && event.target instanceof Element && event.target.closest('#music-toggle')
+        if (!musicButtonPointer && !musicOptedOut) void startAmbientMusic()
+      }
+      window.addEventListener('pointerdown', musicGestureRetry, { once:true, capture:true })
+      window.addEventListener('keydown', musicGestureRetry, { once:true, capture:true })
+    }
+
+    // Remove pending gesture listeners when the user explicitly turns Music Off.
+    function clearMusicGestureRetry() {
+      if (!musicGestureRetry) return
+      window.removeEventListener('pointerdown', musicGestureRetry, true)
+      window.removeEventListener('keydown', musicGestureRetry, true)
+      musicGestureRetry = null
     }
 
     // The button plays or pauses the same loop without changing its medium volume.
     async function toggleAmbientMusic() {
       if (musicEnabled) {
         musicRequest += 1
+        clearMusicGestureRetry()
         musicOptedOut = true
         musicAutoplayPending = false
         ambientAudio.pause()
+        ambientAudio.muted = true
       } else {
         musicOptedOut = false
         musicAutoplayPending = true
+        ambientAudio.muted = false
         await startAmbientMusic()
       }
       syncMusicButton()
     }
 
-    // Resume a blocked autoplay attempt on the first non-toggle click, tap, or keypress.
-    function retryAmbientMusicOnGesture(event) {
-      const target = event.target
-      if (musicAutoplayPending && !musicOptedOut && !(target instanceof Element && target.closest('#music-toggle'))) {
-        void startAmbientMusic()
+    // Suppress native Enter/Space activation so only arrow keys trigger door or tour actions.
+    function blockNonArrowButtonKeys(event) {
+      if (['Enter',' '].includes(event.key) && event.target instanceof Element && event.target.closest('button')) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
       }
     }
 
@@ -711,9 +744,6 @@
     })
     ambientAudio.addEventListener('play', syncMusicButton)
     ambientAudio.addEventListener('pause', syncMusicButton)
-    document.addEventListener('pointerdown', retryAmbientMusicOnGesture, true)
-    document.addEventListener('click', retryAmbientMusicOnGesture, true)
-    document.addEventListener('keydown', retryAmbientMusicOnGesture, true)
     dialogCard.addEventListener('pointerenter', () => { storyHovered = true; pauseTourOnHover() })
     dialogCard.addEventListener('pointerleave', () => { storyHovered = false; resumeTourAfterHover() })
     document.querySelector('#close-x').addEventListener('click', closeStoryAndContinue)
@@ -722,12 +752,8 @@
     document.querySelector('#next-door').addEventListener('click', () => navigateStory(activeDoor + 1))
 
     // Map real arrows to the same controls as the visible keycaps in Manual Mode.
+    document.addEventListener('keydown', blockNonArrowButtonKeys, true)
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !overlay.hidden) {
-        if (autoTourEnabled) closeStoryAndContinue()
-        else runManualAction('close')
-        return
-      }
       if (autoTourEnabled) return
       const actions = { ArrowLeft:'previous', ArrowUp:'open', ArrowDown:'close', ArrowRight:'next' }
       if (actions[event.key]) { event.preventDefault(); runManualAction(actions[event.key]) }
@@ -735,6 +761,8 @@
     window.addEventListener('resize', layoutTrail, { passive:true })
     imageFallback(skater)
     syncTourButtons()
+    // Start the requested soundtrack now, independently of the tour or modal timeline.
+    void startAmbientMusic()
     startAutoTour(true)
   </script>
 </body>
