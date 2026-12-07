@@ -19,28 +19,34 @@
     .trail-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-color:rgba(137,184,148,.5) #211914;scrollbar-width:thin;border-block:1px solid rgba(137,184,148,.16);background:#26321e}
     .trail{position:relative;width:var(--trail-width,2380px);height:clamp(440px,54vw,590px);min-height:440px;overflow:hidden;background-image:url('/assets/my-ninja-way.png');background-repeat:no-repeat;background-size:100% 100%;background-position:center;isolation:isolate}
     .trail:after{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(90deg,rgba(23,18,15,.16),transparent 12%,transparent 88%,rgba(23,18,15,.18))}
-    /* Wheel contact anchors to the road curve and eases vertically as the selected stop changes. */
-    .skater{position:absolute;z-index:5;left:var(--skater-x,140px);top:var(--ground-y,58%);height:clamp(150px,19vw,220px);width:auto;max-width:none;object-fit:contain;transform:translate(-50%,-100%);filter:drop-shadow(0 9px 8px rgba(20,16,10,.38));transition:left .95s cubic-bezier(.2,.75,.25,1),top .95s cubic-bezier(.2,.75,.25,1),filter .35s,opacity .2s;will-change:left,top,transform;pointer-events:none}
+    /* A fixed 14.5% bottom anchor keeps the skate wheels centered on the dirt lane. */
+    .skater{position:absolute;z-index:5;left:var(--skater-x,140px);bottom:14.5%;height:clamp(185px,19.5vw,265px);width:auto;max-width:none;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 9px 8px rgba(20,16,10,.38));transition:left .95s cubic-bezier(.2,.75,.25,1),top .95s cubic-bezier(.2,.75,.25,1),filter .35s,opacity .2s;will-change:left,top,transform;pointer-events:none}
     /* Fade the back-facing pose in without lifting the skates off the road. */
     .skater.door-opening{opacity:.78;filter:drop-shadow(0 9px 8px rgba(20,16,10,.38)) brightness(1.08)}
     .stop{position:absolute;z-index:3;left:var(--stop-x);top:var(--stop-y);visibility:hidden;display:flex;flex-direction:column;align-items:center;gap:.42rem;width:180px;padding:0;border:0;background:none;text-align:center;cursor:pointer;transform:translateX(-50%);opacity:0;pointer-events:none;transition:filter .25s}.stop.is-revealed{visibility:visible;opacity:1;pointer-events:auto}.stop:hover,.stop:focus-visible,.stop.is-active{filter:drop-shadow(0 12px 15px rgba(0,0,0,.3))}.stop:focus-visible{outline:2px solid var(--amber);outline-offset:5px;border-radius:22px}
     /* Meadow door art is clipped into a soft arched portal with a natural ground shadow. */
-    .portal{position:relative;display:grid;place-items:center;width:154px;height:224px;overflow:hidden;border:1px solid rgba(245,237,228,.35);border-radius:50% 50% 17px 17px;background:radial-gradient(ellipse,rgba(137,184,148,.18),transparent 75%),#384632;box-shadow:0 13px 22px rgba(14,13,10,.32),inset 0 0 20px rgba(245,237,228,.16);mask-image:radial-gradient(ellipse at 50% 48%,#000 67%,rgba(0,0,0,.94) 77%,transparent 100%)}.portal:after{position:absolute;inset:0;content:"";border-radius:inherit;background:linear-gradient(180deg,transparent 62%,rgba(20,17,12,.16));pointer-events:none}.portal img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s,filter .45s}.portal img.door-change{animation:portal-change .48s ease both}.stop:hover .portal img,.stop.is-active .portal img{transform:scale(1.035);filter:saturate(1.08)}.portal-shadow{width:132px;height:14px;margin-top:-.85rem;border-radius:50%;background:rgba(18,16,11,.5);filter:blur(8px);transition:width .3s}.stop.is-active .portal-shadow{width:150px}
+    .portal{position:relative;display:grid;place-items:center;width:154px;height:224px;overflow:hidden;border:1px solid rgba(245,237,228,.35);border-radius:50% 50% 17px 17px;background:radial-gradient(ellipse,rgba(137,184,148,.18),transparent 75%),#384632;box-shadow:0 13px 22px rgba(14,13,10,.32),inset 0 0 20px rgba(245,237,228,.16);mask-image:radial-gradient(ellipse at 50% 48%,#000 67%,rgba(0,0,0,.94) 77%,transparent 100%)}.portal:after{position:absolute;inset:0;content:"";border-radius:inherit;background:linear-gradient(180deg,transparent 62%,rgba(20,17,12,.16));pointer-events:none}.portal img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .45s,filter .45s}.portal img.door-change{animation:portal-change .3s ease both}.stop:hover .portal img,.stop.is-active .portal img{transform:scale(1.035);filter:saturate(1.08)}.portal-shadow{width:132px;height:14px;margin-top:-.85rem;border-radius:50%;background:rgba(18,16,11,.5);filter:blur(8px);transition:width .3s}.stop.is-active .portal-shadow{width:150px}
     .stop-label{max-width:180px;color:#fff8ed;font:600 1.15rem/1.02 'Cormorant Garamond',serif;text-shadow:0 2px 6px rgba(20,16,10,.9)}.stop-number{color:#f0c77f;font:700 .58rem 'Plus Jakarta Sans',sans-serif;letter-spacing:.17em;text-shadow:0 2px 6px #17120f}.stop-state{color:#fff3dc;font-size:.55rem;font-weight:700;text-shadow:0 2px 5px #17120f}.stop:not(.is-active) .stop-state{opacity:.8}
     /* The story reveal uses only opacity and transforms, so it never reflows the road. */
     .story-overlay{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:1rem;background:rgba(13,10,8,.94);backdrop-filter:blur(12px);opacity:0;transition:opacity .28s ease}.story-overlay[hidden]{display:none}.story-overlay.is-visible{opacity:1}.story-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);width:min(980px,100%);max-height:min(88vh,780px);overflow:auto;border:1px solid rgba(137,184,148,.5);border-radius:26px;background:linear-gradient(145deg,#2a2019,#1a1411);box-shadow:0 30px 100px rgba(0,0,0,.6);transform:translateY(18px) scale(.97);transition:transform .32s cubic-bezier(.2,.75,.25,1)}.is-visible .story-card{transform:translateY(0) scale(1)}.story-art{display:grid;place-items:center;min-height:390px;padding:1rem;overflow:hidden;border:0;border-radius:24px 0 0 24px;background:radial-gradient(ellipse,rgba(137,184,148,.12),transparent 70%)}.story-art img{display:block;width:100%;height:100%;max-height:68vh;object-fit:cover;border-radius:16px;animation:scene-drift 5s ease-in-out infinite alternate}.story-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(1.4rem,4vw,2.8rem)}.story-copy .eyebrow{margin:0}.story-copy h2{margin:.65rem 0 .8rem;font:600 clamp(2rem,4vw,3.2rem)/.98 'Cormorant Garamond',serif}.story-copy p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.85}.story-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.story-link,.story-nav button,.close-story{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:40px;padding:.65rem .9rem;border:1px solid rgba(137,184,148,.35);border-radius:999px;background:rgba(23,18,15,.6);color:var(--cream);font-size:.68rem;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s,background .2s}.story-link:hover,.story-nav button:hover:not(:disabled),.close-story:hover{border-color:var(--green);color:var(--green)}.story-link.gold{border-color:rgba(217,167,96,.5);color:var(--amber)}.story-nav{display:flex;gap:.5rem;margin-top:auto;padding-top:1.2rem}.story-nav button:disabled{opacity:.35;cursor:not-allowed}.close-story{position:absolute;z-index:2;top:.8rem;right:.8rem;min-height:42px;width:auto;max-width:calc(100% - 1.6rem);padding:.65rem 1rem;white-space:nowrap;background:#17120F;color:#F5EDE4;font-size:.72rem}
     @keyframes portal-change{from{opacity:.35;transform:scale(.97)}to{opacity:1;transform:scale(1)}}@keyframes scene-drift{to{transform:translateY(-4px)}}.footnote{padding:1.6rem 1rem;border-top:1px solid rgba(137,184,148,.12);color:var(--muted);text-align:center;font-size:.68rem;letter-spacing:.06em}
-    /* Keep tour and music controls together in the stage toolbar; the modal hides the full road scene. */
-    .stage-toolbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1200px;margin:0 auto;padding:.55rem clamp(1rem,4vw,3rem)}.stage-toolbar .trail-help{margin:0;text-align:left}.stage-controls{display:flex;gap:.5rem}.manual-hint{max-width:1200px;margin:.4rem auto;padding:.65rem clamp(1rem,4vw,3rem);border-block:1px solid rgba(217,167,96,.22);color:var(--cream);font-size:.72rem;line-height:1.7}.manual-hint[hidden]{display:none}body.modal-open .topbar,body.modal-open main,body.modal-open .footnote{visibility:hidden}
+    /* Keep the road mounted and visible behind the modal while background controls are inert. */
+    .stage-toolbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1200px;margin:0 auto;padding:.55rem clamp(1rem,4vw,3rem)}.stage-toolbar .trail-help{margin:0;text-align:left}.stage-controls{display:flex;gap:.5rem}.manual-hint{max-width:1200px;margin:.4rem auto;padding:.65rem clamp(1rem,4vw,3rem);border-block:1px solid rgba(217,167,96,.22);color:var(--cream);font-size:.72rem;line-height:1.7}.manual-hint[hidden]{display:none}body.modal-open .topbar,body.modal-open .footnote{visibility:hidden}
     /* Keep the stage readable while the exclusive story modal is open. */
-    .story-overlay{z-index:50;background:rgba(13,10,8,.96)}.story-art{overflow:hidden;border-radius:24px 0 0 24px}.story-art img{object-fit:cover;border-radius:16px}.stage-controls{display:flex;gap:.5rem}.music-toggle{flex:none;white-space:nowrap;padding:.62rem .85rem;border:1px solid rgba(217,167,96,.35);border-radius:999px;background:rgba(35,27,22,.96);color:var(--amber);font-size:.66rem;font-weight:700;cursor:pointer}.manual-hint{max-width:1200px;margin:.4rem auto;padding:.65rem clamp(1rem,4vw,3rem);border-block:1px solid rgba(217,167,96,.22);color:var(--cream);font-size:.72rem;line-height:1.7}.manual-hint[hidden]{display:none}body.modal-open .topbar,body.modal-open main,body.modal-open .footnote{visibility:hidden}
+    .story-overlay{z-index:50;background:rgba(13,10,8,.96)}.story-art{overflow:hidden;border-radius:24px 0 0 24px}.story-art img{object-fit:cover;border-radius:16px}.stage-controls{display:flex;gap:.5rem}.music-toggle{flex:none;white-space:nowrap;padding:.62rem .85rem;border:1px solid rgba(217,167,96,.35);border-radius:999px;background:rgba(35,27,22,.96);color:var(--amber);font-size:.66rem;font-weight:700;cursor:pointer}.manual-hint{max-width:1200px;margin:.4rem auto;padding:.65rem clamp(1rem,4vw,3rem);border-block:1px solid rgba(217,167,96,.22);color:var(--cream);font-size:.72rem;line-height:1.7}.manual-hint[hidden]{display:none}body.modal-open .topbar,body.modal-open .footnote{visibility:hidden}
     /* Keep titles above each portal so the skater never obscures their text. */
     /* Place each portal relative to the landscape so its lower edge tracks the road boundary. */
-    .stop,.stop.is-revealed{visibility:visible!important;opacity:1!important;pointer-events:auto!important;animation:none!important}.portal{mask-image:none;border:1px solid rgba(245,237,228,.22);border-radius:46% 46% 12px 12px;box-shadow:0 7px 12px rgba(14,13,10,.23)}.portal-shadow{width:72px;height:7px;margin-top:-.1rem;filter:blur(4px)}.stop.is-active .portal-shadow{width:80px}.stop:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:22px}.stop-label,.stop-number{position:absolute;z-index:1;left:50%;width:200px;max-width:calc(100vw - 2rem);transform:translateX(-50%)}.stop-label{top:-2.05rem}.stop-number{top:-3.05rem}.skater{transform:translate(-50%,-100%)}
+    .stop,.stop.is-revealed{visibility:visible!important;opacity:1!important;pointer-events:auto!important;animation:none!important}.portal{mask-image:none;border:1px solid rgba(245,237,228,.22);border-radius:46% 46% 12px 12px;box-shadow:0 7px 12px rgba(14,13,10,.23)}.portal-shadow{width:72px;height:7px;margin-top:-.1rem;filter:blur(4px)}.stop.is-active .portal-shadow{width:80px}.stop:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:22px}.stop-label,.stop-number{position:absolute;z-index:1;left:50%;width:200px;max-width:calc(100vw - 2rem);transform:translateX(-50%)}.stop-label{top:-2.05rem}.stop-number{top:-3.05rem}.skater{transform:translateX(-50%)}
     @media(max-width:680px){.topbar{padding-block:.9rem}.top-note{display:none}.intro{margin-top:.9rem}.intro p{font-size:.82rem}.trail{height:450px;min-height:450px}.skater{height:158px}.stop{width:142px;gap:.32rem}.portal{width:112px;height:166px}.portal-shadow{width:66px;height:6px}.stop-label{font-size:1rem}.stage-toolbar{align-items:flex-start}.stage-controls{flex-direction:column}.story-overlay{padding:.65rem}.story-card{display:block;max-height:92vh;border-radius:20px}.story-art{min-height:0;height:42vh;padding:.5rem;border-radius:20px 20px 0 0}.story-art img{max-height:40vh}.story-copy{padding:1rem 1.15rem 1.2rem}.story-copy h2{font-size:2rem;margin:.4rem 0 .55rem}.story-copy p{font-size:.77rem;line-height:1.65}.story-nav{padding-top:.8rem}}
-    /* Give the skater stronger storybook presence while retaining the grounded wheel anchor. */
-    /* Preserve each portal's portrait ratio while scaling artwork from the road-stage height. */
-    .skater{height:clamp(132px,13vw,176px)}.portal{width:var(--portal-width,176px);height:var(--portal-height,264px)}
+    /* Lock the skater to one stage-relative road lane, independent of all door positions. */
+    /* Add animated-movie scale at every viewport while the fixed road anchor stays unchanged. */
+    .skater{height:clamp(185px,19.5vw,265px)}.portal{width:var(--portal-width,176px);height:var(--portal-height,264px)}
+    /* Keep focus and active outlines clipped to the portal's own arch. */
+    .stop:focus-visible{outline:none}.stop:focus-visible .portal,.stop.is-active .portal{outline:2px solid var(--green);outline-offset:3px;border-radius:46% 46% 12px 12px}
+    /* Leave the mounted road visible under a softer, smoothly animated modal backdrop. */
+    .story-overlay{background:rgba(13,10,8,.78);transition:opacity .25s ease-out}.story-card{transform:translateY(10px) scale(.985);transition:transform .25s ease-out}.is-visible .story-card{transform:translateY(0) scale(1)}
+    /* Keep the close affordance compact, borderless, and aligned to the modal corner. */
+    .close-story{display:grid;place-items:center;min-height:42px;width:42px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--cream);font:500 1.8rem/1 'Cormorant Garamond',serif}.close-story:hover{border:0;background:rgba(137,184,148,.1);color:var(--green)}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -67,7 +73,7 @@
   </main>
   <div class="story-overlay" id="story-overlay" hidden aria-hidden="true">
     <section class="story-card" role="dialog" aria-modal="true" aria-labelledby="story-title" aria-describedby="story-description" tabindex="-1">
-      <button class="close-story" id="close-x" type="button" aria-label="Close story and keep skating">× Close &amp; keep skating</button>
+      <button class="close-story" id="close-x" type="button" aria-label="Close story and keep skating">×</button>
       <div class="story-art"><img id="story-image" alt="" /></div>
       <div class="story-copy">
         <p class="eyebrow" id="story-number"></p>
@@ -99,8 +105,11 @@
     const topbar = document.querySelector('.topbar')
     const manualHint = document.querySelector('#manual-hint')
     const musicToggle = document.querySelector('#music-toggle')
-    // Wheel anchors follow the cream road surface below the portal thresholds.
-    const roadSurfaceY = [62,61,60,60,61,63,61]
+    // Reuse the bundled MP3 at a capped, medium listening level.
+    const ambientAudio = new Audio('/assets/anor-faer.mp3')
+    ambientAudio.loop = true
+    ambientAudio.volume = .5
+    ambientAudio.preload = 'auto'
     // Lower the full door row while keeping the earlier per-door height relationships.
     const doorOffsets = [12,13,16,14.5,12,12.5,13]
     let activeDoor = -1
@@ -121,14 +130,13 @@
     let manualTimer = 0
     let returnFrame = 0
     let returnSpinTimer = 0
-    let audioContext = null
-    let musicGain = null
-    let musicVoices = []
-    let melodyTimer = 0
     let musicEnabled = false
+    let musicAutoplayPending = true
+    let musicOptedOut = false
+    let musicStartPromise = null
     const fallbackImages = new WeakSet()
 
-    // A modal hides the full stage and header so only its story card and backdrop remain visible.
+    // Keep the stage visible while making its controls inert behind the modal.
     function setPageInert(inert) {
       topbar.inert = inert
       main.inert = inert
@@ -165,7 +173,6 @@
       if (activeDoor >= 0) moveSkater(activeDoor, 'idle', false)
       else {
         skater.style.setProperty('--skater-x',`${startX}px`)
-        skater.style.setProperty('--ground-y',`${roadYAtX(startX)}%`)
         scroller.scrollTo({ left:Math.max(0, startX - scroller.clientWidth * .42), behavior:'smooth' })
       }
     }
@@ -176,24 +183,12 @@
       return Number.parseFloat(stop.style.getPropertyValue('--stop-x'))
     }
 
-    // Interpolate the skater's wheel line between door stations as the viewport changes.
-    function roadYAtX(x) {
-      const points = stops.querySelectorAll('.stop')
-      for (let index = 1; index < points.length; index++) {
-        const leftX = Number.parseFloat(points[index - 1].style.getPropertyValue('--stop-x'))
-        const rightX = Number.parseFloat(points[index].style.getPropertyValue('--stop-x'))
-        if (x <= rightX) return roadSurfaceY[index - 1] + (roadSurfaceY[index] - roadSurfaceY[index - 1]) * Math.max(0, (x - leftX) / (rightX - leftX))
-      }
-      return roadSurfaceY[roadSurfaceY.length - 1]
-    }
-
     // Use open hands for front-facing poses, side views in motion, and the back view at each door.
     function moveSkater(index, direction = 'idle', center = true) {
       window.clearTimeout(arrivalTimer)
       activeDoor = index
       const skaterX = skaterXForDoor(index)
       skater.style.setProperty('--skater-x', `${skaterX}px`)
-      skater.style.setProperty('--ground-y', `${roadYAtX(skaterX)}%`)
       skater.src = direction === 'forward' ? '/assets/Right-side-view.png'
         : direction === 'backward' ? '/assets/lef-side-view.png' : '/assets/front-view-open-hands.png'
       skater.alt = direction === 'idle' ? `Mariam has arrived at door ${index + 1}` : 'Mariam roller-skating along the winding dirt road'
@@ -210,7 +205,7 @@
       if (center && (viewportX < 120 || viewportX > scroller.clientWidth - 120)) scroller.scrollTo({ left:Math.max(0, skaterX - scroller.clientWidth * .62), behavior:'smooth' })
     }
 
-    // Face the door, cue its opening, and continue after a short 650 ms beat.
+    // Turn to the door and finish the soft opening beat in 300 ms.
     function beginDoorOpening(index, onOpen) {
       window.clearTimeout(openingTimer)
       window.clearTimeout(arrivalTimer)
@@ -224,7 +219,7 @@
         openingTimer = 0
         skater.classList.remove('door-opening')
         onOpen()
-      }, 650)
+      }, 300)
     }
 
     // Crossfade closed and opened portal artwork with compositor-friendly opacity and scale.
@@ -290,7 +285,7 @@
     }
 
     // Fade the overlay away, restore the closed-door art, and return focus to the road stop.
-    function closeStory() {
+    function closeStory(onClosed = () => {}) {
       window.clearTimeout(closeTimer)
       overlay.classList.remove('is-visible')
       overlay.setAttribute('aria-hidden','true')
@@ -300,19 +295,43 @@
         setPageInert(false)
         document.body.style.overflow = ''
         previousFocus?.focus()
+        onClosed()
       }, 300)
+    }
+
+    // Resume skating as soon as the closing transition finishes, including after Door 7.
+    function continueAfterStory(index, automatic) {
+      const next = index + 1
+      if (next >= doors.length) { returnToStart(automatic); return }
+      moveSkater(next, next > index ? 'forward' : 'backward')
+      if (automatic) {
+        autoPhase = 'travel'
+        autoTimer = window.setTimeout(() => autoReveal(next), 950)
+      }
+    }
+
+    // Manual close controls stop the tour, then immediately send the skater to the next stop.
+    function closeStoryAndContinue() {
+      const index = activeDoor
+      stopAutoTour()
+      closeStory(() => continueAfterStory(index, false))
     }
 
     // Close the scene, travel along the path, and reopen the neighboring stop on arrival.
     function navigateStory(index) {
       stopAutoTour()
-      closeStory()
       window.clearTimeout(manualTimer)
-      manualTimer = window.setTimeout(() => {
-        revealDoor(index)
-        moveSkater(index, index > activeDoor ? 'forward' : 'backward')
-        manualTimer = window.setTimeout(() => beginDoorOpening(index, () => openStory(index)), 950)
-      }, 300)
+      window.clearTimeout(closeTimer)
+      // Keep the modal and road mounted while the skater travels to the next door.
+      overlay.hidden = false
+      overlay.classList.add('is-visible')
+      overlay.setAttribute('aria-hidden','false')
+      document.body.classList.add('modal-open')
+      setPageInert(true)
+      swapDoorArt(activeDoor, false)
+      revealDoor(index)
+      moveSkater(index, index > activeDoor ? 'forward' : 'backward')
+      manualTimer = window.setTimeout(() => beginDoorOpening(index, () => openStory(index)), 950)
     }
 
     // Keep both tour controls synchronized with the active automatic or manual mode.
@@ -367,7 +386,7 @@
     }
 
     // Glide home along interpolated road points while cycling through skating poses.
-    function returnToStart() {
+    function returnToStart(automatic = autoTourEnabled) {
       autoPhase = 'return'
       const fromX = skaterXForDoor(doors.length - 1)
       const started = performance.now()
@@ -387,11 +406,10 @@
         skater.src = poses[poseIndex]
       }, 520)
       const frame = (now) => {
-        if (!autoTourEnabled) return
+        if (automatic && !autoTourEnabled) return
         const progress = Math.min(1, (now - started) / duration)
         const x = fromX + (startX - fromX) * progress
         skater.style.setProperty('--skater-x', `${x}px`)
-        skater.style.setProperty('--ground-y', `${roadYAtX(x)}%`)
         scroller.scrollLeft = Math.max(0, x - scroller.clientWidth * .42)
         if (progress < 1) returnFrame = requestAnimationFrame(frame)
         else {
@@ -401,7 +419,8 @@
           skater.style.setProperty('--skater-x',`${startX}px`)
           scroller.scrollTo({ left:Math.max(0, startX - scroller.clientWidth * .42), behavior:'smooth' })
           skater.style.transition = ''
-          finishAutoTour()
+          if (automatic) finishAutoTour()
+          else { autoPhase = 'manual'; syncTourButtons() }
         }
       }
       returnFrame = requestAnimationFrame(frame)
@@ -413,14 +432,11 @@
       autoPhase = 'reveal'
       revealDoor(index)
       revealStartedAt = Date.now()
-      autoTimer = window.setTimeout(() => {
+      beginDoorOpening(index, () => {
         if (!autoTourEnabled) return
-        beginDoorOpening(index, () => {
-          if (!autoTourEnabled) return
-          openStory(index)
-          scheduleAutoAdvance(index, 1500)
-        })
-      }, 950)
+        openStory(index)
+        scheduleAutoAdvance(index, 1500)
+      })
     }
 
     function scheduleAutoAdvance(index, delay) {
@@ -431,25 +447,14 @@
       autoTimer = window.setTimeout(() => {
         if (!autoTourEnabled) return
         autoPhase = 'next'
-        closeStory()
-        const next = index + 1
-        if (next >= doors.length) {
-          autoTimer = window.setTimeout(returnToStart, 320)
-          return
-        }
-        const travelWait = Math.max(0, 6000 - (Date.now() - revealStartedAt) - 950)
-        autoTimer = window.setTimeout(() => {
-          if (!autoTourEnabled) return
-          autoPhase = 'travel'
-          moveSkater(next, next > index ? 'forward' : 'backward')
-          autoTimer = window.setTimeout(() => autoReveal(next), 950)
-        }, travelWait)
+        closeStory(() => continueAfterStory(index, true))
       }, delay)
     }
 
     // The first stop arrives after a three-second lead-in; resumed tours continue at the current stop.
     function startAutoTour(initial = false) {
       if (tourFinished) return
+      void startAmbientMusic()
       autoTourEnabled = true
       syncTourButtons()
       autoPhase = initial ? 'intro' : 'travel'
@@ -476,70 +481,42 @@
     }
 
     function syncMusicButton() {
+      musicEnabled = !ambientAudio.paused
       musicToggle.textContent = musicEnabled ? 'Music: On' : 'Music: Off'
       musicToggle.setAttribute('aria-pressed', String(musicEnabled))
     }
 
-    // Play a filtered, softly enveloped C-major arpeggio only after the user enables music.
+    // Attempt autoplay and remember a blocked attempt for the next user gesture.
+    async function startAmbientMusic() {
+      if (musicOptedOut) return
+      if (musicStartPromise) return musicStartPromise
+      musicStartPromise = ambientAudio.play().then(() => {
+        if (musicOptedOut) ambientAudio.pause()
+        else musicAutoplayPending = false
+      }).catch(() => { if (!musicOptedOut) musicAutoplayPending = true })
+      await musicStartPromise
+      musicStartPromise = null
+      syncMusicButton()
+    }
+
+    // The button plays or pauses the same loop without changing its medium volume.
     async function toggleAmbientMusic() {
-      if (musicEnabled) {
-        musicEnabled = false
-        window.clearInterval(melodyTimer)
-        musicVoices.forEach((voice) => { try { voice.stop() } catch {} })
-        musicVoices = []
-        const context = audioContext
-        audioContext = null
-        musicGain = null
-        if (context) await context.close()
-        syncMusicButton()
-        return
+      if (!ambientAudio.paused) {
+        musicOptedOut = true
+        musicAutoplayPending = false
+        ambientAudio.pause()
+      } else {
+        musicOptedOut = false
+        await startAmbientMusic()
       }
-      try {
-        const AudioContextClass = window.AudioContext
-        if (!AudioContextClass) throw new Error('Web Audio is unavailable')
-        audioContext = new AudioContextClass()
-        await audioContext.resume()
-        musicEnabled = true
-        musicGain = audioContext.createGain()
-        musicGain.gain.value = .075
-        musicGain.connect(audioContext.destination)
-        const playPhrase = () => {
-          if (!audioContext || !musicGain) return
-          const notes = [261.63,329.63,392,523.25,392,329.63]
-          const start = audioContext.currentTime + .04
-          notes.forEach((frequency, index) => {
-            const voice = audioContext.createOscillator()
-            const filter = audioContext.createBiquadFilter()
-            const envelope = audioContext.createGain()
-            const onset = start + index * .42
-            filter.type = 'lowpass'
-            filter.frequency.value = 1450
-            filter.Q.value = .55
-            voice.type = 'sine'
-            voice.frequency.value = frequency
-            envelope.gain.setValueAtTime(.0001, onset)
-            envelope.gain.exponentialRampToValueAtTime(.12, onset + .12)
-            envelope.gain.exponentialRampToValueAtTime(.0001, onset + .95)
-            voice.connect(filter).connect(envelope).connect(musicGain)
-            voice.start(onset)
-            voice.stop(onset + 1)
-            musicVoices.push(voice)
-            voice.onended = () => {
-              filter.disconnect()
-              envelope.disconnect()
-              musicVoices = musicVoices.filter((item) => item !== voice)
-            }
-          })
-        }
-        playPhrase()
-        melodyTimer = window.setInterval(playPhrase, 3800)
-        syncMusicButton()
-      } catch {
-        musicEnabled = false
-        if (audioContext) await audioContext.close().catch(() => {})
-        audioContext = null
-        musicGain = null
-        syncMusicButton()
+      syncMusicButton()
+    }
+
+    // Resume a blocked autoplay attempt on the first non-toggle click, tap, or keypress.
+    function retryAmbientMusicOnGesture(event) {
+      const target = event.target
+      if (musicAutoplayPending && !musicOptedOut && !(target instanceof Element && target.closest('#music-toggle'))) {
+        void startAmbientMusic()
       }
     }
 
@@ -558,13 +535,16 @@
     })
     document.querySelectorAll('.tour-toggle').forEach((button) => button.addEventListener('click', toggleAutoTour))
     musicToggle.addEventListener('click', toggleAmbientMusic)
+    document.addEventListener('pointerdown', retryAmbientMusicOnGesture, true)
+    document.addEventListener('click', retryAmbientMusicOnGesture, true)
+    document.addEventListener('keydown', retryAmbientMusicOnGesture, true)
     dialogCard.addEventListener('pointerenter', () => { storyHovered = true; pauseTourOnHover() })
     dialogCard.addEventListener('pointerleave', () => { storyHovered = false; resumeTourAfterHover() })
     scroller.addEventListener('pointerdown', stopAutoTour)
     scroller.addEventListener('wheel', stopAutoTour, { passive:true })
     scroller.addEventListener('touchstart', stopAutoTour, { passive:true })
-    document.querySelector('#close-x').addEventListener('click', () => { stopAutoTour(); closeStory() })
-    overlay.addEventListener('click', (event) => { if (event.target === overlay) { stopAutoTour(); closeStory() } })
+    document.querySelector('#close-x').addEventListener('click', closeStoryAndContinue)
+    overlay.addEventListener('click', (event) => { if (event.target === overlay) closeStoryAndContinue() })
     document.querySelector('#story-links').addEventListener('click', stopAutoTour)
     document.querySelector('#previous-door').addEventListener('click', () => navigateStory(activeDoor - 1))
     document.querySelector('#next-door').addEventListener('click', () => navigateStory(activeDoor + 1))
@@ -572,7 +552,7 @@
     // Arrow keys visit neighboring stops and navigate the open story; Escape closes it.
     document.addEventListener('keydown', (event) => {
       if (!overlay.hidden) {
-        if (event.key === 'Escape') { stopAutoTour(); closeStory() }
+        if (event.key === 'Escape') closeStoryAndContinue()
         if (event.key === 'ArrowRight' && activeDoor < doors.length - 1) navigateStory(activeDoor + 1)
         if (event.key === 'ArrowLeft' && activeDoor > 0) navigateStory(activeDoor - 1)
       } else if (event.key === 'ArrowRight' && activeDoor < doors.length - 1) { stopAutoTour(); moveSkater(activeDoor + 1, 'forward') }
