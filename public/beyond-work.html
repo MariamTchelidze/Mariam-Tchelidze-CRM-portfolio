@@ -133,6 +133,7 @@
     let autoRemaining = 1500
     let autoTourEnabled = true
     let tourFinished = false
+    let initialBeatToken = 0
     let autoPhase = 'idle'
     let storyHovered = false
     let revealedCount = doors.length
@@ -205,6 +206,16 @@
         void preloadAsset(`/assets/${door.closed}`)
         void preloadAsset(`/assets/${door.opened}`)
       })
+    }
+
+    // Resolve after an already-loaded or newly-loaded critical DOM image has decoded.
+    function waitForImage(image) {
+      const decode = () => image.decode().catch(() => undefined)
+      if (image.complete) return image.naturalWidth ? decode() : Promise.resolve()
+      return new Promise((resolve) => {
+        image.addEventListener('load', resolve, { once:true })
+        image.addEventListener('error', resolve, { once:true })
+      }).then(decode)
     }
 
     // Lay seven arched portals over the landscape and size their track for touch scrolling.
@@ -415,6 +426,7 @@
     // Cancel every tour timer, expose all stops for browsing, and switch on the manual hint.
     function stopAutoTour() {
       const wasAuto = autoTourEnabled
+      initialBeatToken += 1
       autoTourEnabled = false
       autoPhase = 'manual'
       window.clearTimeout(autoTimer)
@@ -524,6 +536,21 @@
       }, delay)
     }
 
+    // Decode the first scene, hold its opening frame, then glide toward Door 01.
+    async function beginInitialTour(token) {
+      const firstDoorImage = stops.querySelector('[data-door="0"] img')
+      await Promise.all([
+        preloadAsset('/assets/my-ninja-way.png', 'high'),
+        preloadAsset('/assets/front-view-open-hands.png'),
+        preloadAsset('/assets/Closed-Door-1.png'),
+        waitForImage(roadImage), waitForImage(skater), waitForImage(firstDoorImage),
+      ])
+      await new Promise((resolve) => window.setTimeout(resolve, 750))
+      if (token !== initialBeatToken || !autoTourEnabled || tourFinished) return
+      moveSkater(0, 'forward')
+      autoTimer = window.setTimeout(() => autoReveal(0), 950)
+    }
+
     // Begin at the trailhead so the first approach to Door 01 is visibly animated.
     function startAutoTour(initial = false) {
       if (tourFinished) return
@@ -533,9 +560,15 @@
       autoPhase = initial ? 'intro' : 'travel'
       const index = activeDoor < 0 ? 0 : activeDoor
       if (initial && activeDoor < 0) {
+        // Keep the opening frame and Auto-Tour active during the image-ready wait.
         skater.style.setProperty('--skater-x', `${startX}px`)
+        skater.src = '/assets/front-view-open-hands.png'
+        skater.alt = 'Mariam ready to begin the woodland journey'
         scroller.scrollTo({ left:Math.max(0, startX - scroller.clientWidth * .42), behavior:'smooth' })
+        void beginInitialTour(++initialBeatToken)
+        return
       }
+      initialBeatToken += 1
       moveSkater(index, 'forward')
       autoTimer = window.setTimeout(() => autoReveal(index), 950)
     }
