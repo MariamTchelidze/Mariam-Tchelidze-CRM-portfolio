@@ -38,9 +38,9 @@
     /* Place each portal relative to the landscape so its lower edge tracks the road boundary. */
     .stop,.stop.is-revealed{visibility:visible!important;opacity:1!important;pointer-events:auto!important;animation:none!important}.portal{mask-image:none;border:1px solid rgba(245,237,228,.22);border-radius:46% 46% 12px 12px;box-shadow:0 7px 12px rgba(14,13,10,.23)}.portal-shadow{width:72px;height:7px;margin-top:-.1rem;filter:blur(4px)}.stop.is-active .portal-shadow{width:80px}.stop:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:22px}.stop-label,.stop-number{position:absolute;z-index:1;left:50%;width:200px;max-width:calc(100vw - 2rem);transform:translateX(-50%)}.stop-label{top:-2.05rem}.stop-number{top:-3.05rem}.skater{transform:translate(-50%,-100%)}
     @media(max-width:680px){.topbar{padding-block:.9rem}.top-note{display:none}.intro{margin-top:.9rem}.intro p{font-size:.82rem}.trail{height:450px;min-height:450px}.skater{height:158px}.stop{width:142px;gap:.32rem}.portal{width:112px;height:166px}.portal-shadow{width:66px;height:6px}.stop-label{font-size:1rem}.stage-toolbar{align-items:flex-start}.stage-controls{flex-direction:column}.story-overlay{padding:.65rem}.story-card{display:block;max-height:92vh;border-radius:20px}.story-art{min-height:0;height:42vh;padding:.5rem;border-radius:20px 20px 0 0}.story-art img{max-height:40vh}.story-copy{padding:1rem 1.15rem 1.2rem}.story-copy h2{font-size:2rem;margin:.4rem 0 .55rem}.story-copy p{font-size:.77rem;line-height:1.65}.story-nav{padding-top:.8rem}}
-    /* Center the skater at each stop and keep her wheels grounded below the portal threshold. */
-    .skater{height:clamp(100px,9vw,124px)}.portal{height:150px}
-    @media(max-width:680px){.portal{height:130px}}
+    /* Give the skater stronger storybook presence while retaining the grounded wheel anchor. */
+    /* Preserve each portal's portrait ratio while scaling artwork from the road-stage height. */
+    .skater{height:clamp(132px,13vw,176px)}.portal{width:var(--portal-width,176px);height:var(--portal-height,264px)}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -60,7 +60,7 @@
     <div class="manual-hint" id="manual-hint" hidden>Skate with ← / → or horizontal scroll and drag along the road. Click any door to open its hobby card; click “Close &amp; keep skating” or press Esc to return.</div>
     <div class="trail-scroll" id="trail-scroll" tabindex="0" aria-label="Horizontal seven-door trail">
       <div class="trail" id="trail" aria-label="Seven storybook doors along a winding meadow path">
-        <img class="skater" id="skater" src="/assets/Right-side-view.png" alt="Mariam roller-skating along the winding dirt road" />
+        <img class="skater" id="skater" src="/assets/front-view-open-hands.png" alt="Mariam ready to begin the woodland journey" />
         <div id="stops"></div>
       </div>
     </div>
@@ -102,7 +102,7 @@
     // Wheel anchors follow the cream road surface below the portal thresholds.
     const roadSurfaceY = [62,61,60,60,61,63,61]
     // Lower the full door row while keeping the earlier per-door height relationships.
-    const doorOffsets = [18,21,22,23,18,19,20]
+    const doorOffsets = [12,13,16,14.5,12,12.5,13]
     let activeDoor = -1
     let startX = 0
     let previousFocus = null
@@ -148,15 +148,19 @@
 
     // Lay seven arched portals over the landscape and size their track for touch scrolling.
     function layoutTrail() {
-      const gap = Math.max(180, Math.min(340, window.innerWidth * .28))
+      const gap = Math.max(220, Math.min(340, window.innerWidth * .28))
       // Reserve a responsive trailhead margin so the returning skater remains fully visible.
       startX = Math.max(128, Math.min(200, window.innerWidth * .36))
       const width = Math.ceil(startX * 2 + gap * (doors.length - 1))
       trail.style.setProperty('--trail-width', `${width}px`)
+      // Match each portal's 2:3 source artwork while keeping its bottom above the road band.
+      const portalWidth = Math.min(window.innerWidth <= 680 ? 128 : 176, trail.clientHeight * .43 / 1.5)
+      trail.style.setProperty('--portal-width', `${portalWidth}px`)
+      trail.style.setProperty('--portal-height', `${portalWidth * 1.5}px`)
       doors.forEach((door, index) => {
         const stop = stops.querySelector(`[data-door="${index}"]`)
         stop.style.setProperty('--stop-x', `${startX + gap * index}px`)
-        stop.style.setProperty('--stop-y', `clamp(16%, ${doorOffsets[index]}%, 28%)`)
+        stop.style.setProperty('--stop-y', `clamp(8%, ${doorOffsets[index]}%, 24%)`)
       })
       if (activeDoor >= 0) moveSkater(activeDoor, 'idle', false)
       else {
@@ -183,7 +187,7 @@
       return roadSurfaceY[roadSurfaceY.length - 1]
     }
 
-    // Move the character's wheels along measured path points and reveal the arrived front pose.
+    // Use open hands for front-facing poses, side views in motion, and the back view at each door.
     function moveSkater(index, direction = 'idle', center = true) {
       window.clearTimeout(arrivalTimer)
       activeDoor = index
@@ -191,10 +195,10 @@
       skater.style.setProperty('--skater-x', `${skaterX}px`)
       skater.style.setProperty('--ground-y', `${roadYAtX(skaterX)}%`)
       skater.src = direction === 'forward' ? '/assets/Right-side-view.png'
-        : direction === 'backward' ? '/assets/lef-side-view.png' : '/assets/front-view.png'
+        : direction === 'backward' ? '/assets/lef-side-view.png' : '/assets/front-view-open-hands.png'
       skater.alt = direction === 'idle' ? `Mariam has arrived at door ${index + 1}` : 'Mariam roller-skating along the winding dirt road'
       if (direction !== 'idle') arrivalTimer = window.setTimeout(() => {
-        if (activeDoor === index) { skater.src = '/assets/front-view.png'; skater.alt = `Mariam has arrived at door ${index + 1}` }
+        if (activeDoor === index) { skater.src = '/assets/front-view-open-hands.png'; skater.alt = `Mariam has arrived at door ${index + 1}` }
       }, 950)
       stops.querySelectorAll('.stop').forEach((button, buttonIndex) => {
         button.classList.toggle('is-active', buttonIndex === index)
@@ -264,7 +268,7 @@
       if (overlay.hidden) previousFocus = stops.querySelector(`[data-door="${index}"]`)
       revealDoor(index)
       skater.classList.remove('door-opening')
-      skater.src = '/assets/front-view.png'
+      skater.src = '/assets/front-view-open-hands.png'
       skater.alt = `Mariam has arrived at door ${index + 1}`
       document.querySelector('#story-number').textContent = `DOOR ${String(index + 1).padStart(2,'0')}`
       document.querySelector('#story-title').textContent = door.title
@@ -335,7 +339,7 @@
       openingTimer = 0
       if (openingWasPending) {
         skater.classList.remove('door-opening')
-        skater.src = '/assets/front-view.png'
+        skater.src = '/assets/front-view-open-hands.png'
         swapDoorArt(activeDoor, false)
       }
       window.cancelAnimationFrame(returnFrame)
@@ -368,7 +372,7 @@
       const fromX = skaterXForDoor(doors.length - 1)
       const started = performance.now()
       const duration = 5200
-      const poses = ['/assets/lef-side-view.png','/assets/front-view.png','/assets/Right-side-view.png']
+      const poses = ['/assets/lef-side-view.png','/assets/front-view-open-hands.png','/assets/Right-side-view.png']
       let poseIndex = 0
       activeDoor = -1
       stops.querySelectorAll('.stop').forEach((stop) => {
@@ -450,7 +454,7 @@
       syncTourButtons()
       autoPhase = initial ? 'intro' : 'travel'
       const index = activeDoor < 0 ? 0 : activeDoor
-      moveSkater(index, 'forward')
+      moveSkater(index, initial ? 'idle' : 'forward')
       autoTimer = window.setTimeout(() => autoReveal(index), initial ? 3000 : 950)
     }
 
