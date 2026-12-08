@@ -1,13 +1,35 @@
 import { ArrowDownRight, ArrowUpRight, Sparkles } from 'lucide-react'
-import { useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useAppContext } from '../context/AppContext'
 import { translations } from '../data/translations'
+
+// Request the WebGL layer only on capable desktop viewports after the initial render.
+const WoodlandAmbient = lazy(() => import('./WoodlandAmbient'))
 
 // Present the English-only positioning, proof points, and primary actions above the fold.
 export default function HeroSection() {
   const { playClickSound } = useAppContext()
   const copy = translations.hero
   const [activeHighlight, setActiveHighlight] = useState<string | null>(null)
+  const [ambientAllowed, setAmbientAllowed] = useState(false)
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const smallViewport = window.matchMedia('(max-width: 767px)')
+    const coarsePointer = window.matchMedia('(pointer: coarse)')
+    const syncAmbientPreference = () => setAmbientAllowed(
+      !reducedMotion.matches && !smallViewport.matches && !coarsePointer.matches && navigator.maxTouchPoints === 0,
+    )
+    syncAmbientPreference()
+    reducedMotion.addEventListener('change', syncAmbientPreference)
+    smallViewport.addEventListener('change', syncAmbientPreference)
+    coarsePointer.addEventListener('change', syncAmbientPreference)
+    return () => {
+      reducedMotion.removeEventListener('change', syncAmbientPreference)
+      smallViewport.removeEventListener('change', syncAmbientPreference)
+      coarsePointer.removeEventListener('change', syncAmbientPreference)
+    }
+  }, [])
 
   // Native CTA anchors use the site's smooth-scroll behavior and add opt-in sound feedback.
   const handleCtaClick = () => playClickSound()
@@ -18,7 +40,8 @@ export default function HeroSection() {
   }
 
   return <section id="hero" className="hero-grid relative overflow-hidden">
-    <div className="mx-auto grid min-h-[76vh] max-w-7xl items-center gap-10 px-5 py-16 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
+    {ambientAllowed && <Suspense fallback={null}><WoodlandAmbient /></Suspense>}
+    <div className="relative z-10 mx-auto grid min-h-[76vh] max-w-7xl items-center gap-10 px-5 py-16 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
       <div className="relative z-10 max-w-3xl">
         <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-2 text-[10px] font-bold uppercase tracking-[.17em] text-accent sm:mb-6 sm:text-[11px] sm:tracking-[.2em]">
           <Sparkles size={14} aria-hidden="true" />{copy.eyebrow}
